@@ -1,0 +1,328 @@
+{
+  "summary": {
+    "check_count": 35,
+    "counts_by_status": {
+      "complete": 30,
+      "external_required": 4,
+      "partial": 1
+    },
+    "final_gate_open_count": 4,
+    "can_mark_goal_complete": false
+  },
+  "checks": [
+    {
+      "stage": "A",
+      "requirement": "开发计划已对齐赛题评分、AKG-first、Pass@4 和真实 NPU 边界",
+      "status": "complete",
+      "evidence": "开发计划.md",
+      "detail": "检查关键术语：AKG/AIKG-first、Pass@4、NPU 真实验证。",
+      "final_gate": false
+    },
+    {
+      "stage": "A",
+      "requirement": "阶段 A 本地门禁通过",
+      "status": "complete",
+      "evidence": "outputs/reports/stage_a_preflight.json",
+      "detail": "passed=True",
+      "final_gate": false
+    },
+    {
+      "stage": "A",
+      "requirement": "repaired candidate group 四个提交包通过官方静态校验",
+      "status": "complete",
+      "evidence": "outputs/reports/stage_a_preflight.json",
+      "detail": "passed_validations=4",
+      "final_gate": false
+    },
+    {
+      "stage": "A",
+      "requirement": "AI 资产使用证据可自动生成",
+      "status": "complete",
+      "evidence": "outputs/reports/ai_asset_usage.json",
+      "detail": "reference_count=1446 coverage=0.88",
+      "final_gate": false
+    },
+    {
+      "stage": "A",
+      "requirement": "本地候选组 Pass@4 汇总链路可用",
+      "status": "complete",
+      "evidence": "outputs/reports/project_status_report.json",
+      "detail": "available=True task_count=2 npu_verified=False",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "官方 runner correctness 细节可导入并保留",
+      "status": "complete",
+      "evidence": "outputs/metrics/imported_runner_runner_report_sample.json",
+      "detail": "team_name=rule_based_agent candidate_count=2 correctness_detail_count=2",
+      "final_gate": false
+    },
+    {
+      "stage": "B/E",
+      "requirement": "官方 Benchmark 静态生成覆盖达到全量 lite 任务",
+      "status": "complete",
+      "evidence": "outputs/reports/benchmark_generation_coverage.json",
+      "detail": "status=complete manifest_task_count=13 template_covered_count=13 candidate_group_selected_count=13 teams_ready=True",
+      "final_gate": false
+    },
+    {
+      "stage": "B/E",
+      "requirement": "repaired candidate group 静态生成覆盖达到全量 lite 任务",
+      "status": "complete",
+      "evidence": "outputs/reports/benchmark_generation_coverage_repaired.json",
+      "detail": "status=complete manifest_task_count=13 candidate_group_selected_count=13 selected_source=teams.generated_cases teams_ready=True",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "真实模型/LLM 代码生成后端接入并有候选元数据证据",
+      "status": "partial",
+      "evidence": "outputs/candidates/rag_agent_candidates.json + outputs/candidates/llm_agent_candidates.json",
+      "detail": "candidate_source_counts={'rule_based_strategy_template': 52} llm_source_counts={'llm_fixture': 1} non_rule_sources={'llm_fixture': 1} verified_llm_count=0",
+      "final_gate": false
+    },
+    {
+      "stage": "B/F",
+      "requirement": "Agent Trace / RAG 过程证据报告可生成",
+      "status": "complete",
+      "evidence": "outputs/reports/agent_trace.json",
+      "detail": "status=complete case_count=13 record_count=52 retrieved_asset_count=440 repair_record_count=3",
+      "final_gate": false
+    },
+    {
+      "stage": "B/F",
+      "requirement": "AI 贡献/消融准备报告可生成",
+      "status": "complete",
+      "evidence": "outputs/reports/ai_contribution.json",
+      "detail": "status=ready_for_cloud_ablation local_process_evidence_ready=True competition_metric_allowed=False",
+      "final_gate": false
+    },
+    {
+      "stage": "B/E/F",
+      "requirement": "候选 Judge/Profiler 排序报告可生成",
+      "status": "complete",
+      "evidence": "outputs/reports/candidate_judge.json",
+      "detail": "status=complete evidence_level=local_fixture_or_dry_run selected_correct_rate=1.0 selected_fast_rate=1.0",
+      "final_gate": false
+    },
+    {
+      "stage": "E/F",
+      "requirement": "官方 speedup/tier 加权评分摘要可生成",
+      "status": "complete",
+      "evidence": "outputs/metrics/rag_agent_candidate_group_summary.json",
+      "detail": "aggregation=candidate_group_task_best score=123.611 max=200.0 tiers=['t1']",
+      "final_gate": false
+    },
+    {
+      "stage": "F",
+      "requirement": "复赛提交包/重放审计可生成并覆盖官方提交物",
+      "status": "complete",
+      "evidence": "outputs/reports/submission_package_audit.json",
+      "detail": "status=replay_ready_external_or_manual_pending replay_package_ready=True final_submission_ready=False replay_blocker_count=0 external_required_count=1 manual_required_count=1",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "模型 API readiness/smoke-test 报告可生成",
+      "status": "complete",
+      "evidence": "outputs/reports/llm_backend_readiness.json",
+      "detail": "status=missing_env backend=openai-compatible config_complete=False smoke_passed=False backend_verified_for_competition=False",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "真实 LLM 上线前的 codegen 请求包可生成",
+      "status": "complete",
+      "evidence": "outputs/llm_codegen_tasks/TASK_PACKAGE_MANIFEST.json",
+      "detail": "status=complete request_count=52 selected_case_count=13 candidate_count_per_case=4",
+      "final_gate": false
+    },
+    {
+      "stage": "C/E",
+      "requirement": "Fixer 输出可回流到 CoderAgent 形成 LLM 修复请求",
+      "status": "complete",
+      "evidence": "outputs/candidates/llm_repair_candidates.json",
+      "detail": "backend=fixture record_count=1 suggestion_count=1 verified_llm_repair_count=0 repair_has_request=True",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "NPU 云端交接包可生成并包含 checksum manifest",
+      "status": "complete",
+      "evidence": "outputs/cloud_handoff/npu_cloud_handoff/HANDOFF_MANIFEST.json",
+      "detail": "status=complete file_count=491",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "NPU 云端交接包上传前自检通过",
+      "status": "complete",
+      "evidence": "outputs/reports/npu_cloud_handoff_validation.json",
+      "detail": "status=valid checked_file_count=491 missing_required=0 forbidden_present=0",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "资源/API 申请包已生成并标注人工补齐字段",
+      "status": "complete",
+      "evidence": "outputs/resource_application/resource_application_package.json",
+      "detail": "status=needs_personal_info technical_ready=True manual_required=True manual_fields=['team_name', 'contact_name', 'contact_email', 'affiliation', 'gitlink_repo']",
+      "final_gate": false
+    },
+    {
+      "stage": "D",
+      "requirement": "私有 project_profile 校验报告可生成且不泄露原始联系人信息",
+      "status": "complete",
+      "evidence": "outputs/reports/project_profile_validation.json",
+      "detail": "status=missing_profile ready_to_generate_application=False manual_required=True raw_values_included=False",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "云端官方流程 plan-only 报告可生成",
+      "status": "complete",
+      "evidence": "outputs/reports/npu_cloud_official_flow.json",
+      "detail": "status=planned step_count=13 execute=False",
+      "final_gate": false
+    },
+    {
+      "stage": "B/C",
+      "requirement": "NPU 云端证据回传包可生成",
+      "status": "complete",
+      "evidence": "outputs/cloud_return/npu_cloud_evidence_bundle/EVIDENCE_MANIFEST.json",
+      "detail": "status=complete file_count=275 accepted=False",
+      "final_gate": false
+    },
+    {
+      "stage": "B/C",
+      "requirement": "NPU 云端证据回传包可安全导入并校验 SHA256",
+      "status": "complete",
+      "evidence": "outputs/imported_cloud_evidence/*/IMPORT_REPORT.json",
+      "detail": "status=verified checked_file_count=239",
+      "final_gate": false
+    },
+    {
+      "stage": "B/C",
+      "requirement": "NPU 云端证据受控晋升工具已生成安全报告",
+      "status": "complete",
+      "evidence": "outputs/reports/cloud_evidence_promotion.json",
+      "detail": "status=refused_weak_evidence official_metric_allowed=False planned_file_count=0 copied_file_count=0",
+      "final_gate": false
+    },
+    {
+      "stage": "B/C",
+      "requirement": "云端结果验收包含 correctness/performance 字段完整性检查",
+      "status": "complete",
+      "evidence": "outputs/reports/npu_cloud_result_verification.json",
+      "detail": "metric_quality_ready=True checked_case_count=8 correctness_metrics_complete=True performance_metrics_complete_for_correct=True",
+      "final_gate": false
+    },
+    {
+      "stage": "B/C",
+      "requirement": "P0 候选组上云前本地就绪",
+      "status": "complete",
+      "evidence": "outputs/reports/p0_readiness.json",
+      "detail": "ready=True ready_team_count=8 team_count=8 manifest_task_count=6",
+      "final_gate": false
+    },
+    {
+      "stage": "B",
+      "requirement": "真实昇腾 NPU 官方 runner 已跑通",
+      "status": "external_required",
+      "evidence": "outputs/reports/npu_cloud_result_verification.json",
+      "detail": "runner_device=cpu project_npu_verified=False candidate_group_npu_verified=False cloud_verification_status=weak_or_local_evidence",
+      "final_gate": true
+    },
+    {
+      "stage": "C",
+      "requirement": "P0 任务具备真实 NPU correctness/Pass@4 证据",
+      "status": "external_required",
+      "evidence": "outputs/reports/npu_cloud_result_verification.json",
+      "detail": "task_count=2 npu_verified=False",
+      "final_gate": true
+    },
+    {
+      "stage": "C",
+      "requirement": "真实 NPU 失败案例进入 failure case library",
+      "status": "external_required",
+      "evidence": "data/failure_cases/index.json",
+      "detail": "npu_verified_failure_cases=0",
+      "final_gate": true
+    },
+    {
+      "stage": "E",
+      "requirement": "真实 NPU 性能指标 speedup_i / fast_p 可用于复赛报告",
+      "status": "external_required",
+      "evidence": "outputs/reports/npu_cloud_result_verification.json",
+      "detail": "task_fast_1_0=0.5 task_fast_1_1=0.375 npu_verified=False",
+      "final_gate": true
+    },
+    {
+      "stage": "F",
+      "requirement": "复赛基础文档齐备",
+      "status": "complete",
+      "evidence": "README.md, docs/*.md",
+      "detail": "docs_ready=True",
+      "final_gate": false
+    },
+    {
+      "stage": "D/F",
+      "requirement": "项目书和提交包具备可提交基础",
+      "status": "complete",
+      "evidence": "outputs/reports/project_book_audit.json + outputs/submissions/*.tar.gz",
+      "detail": "technical_content_ready=True submit_ready=False placeholder_count=8 has_repaired_package=True",
+      "final_gate": false
+    },
+    {
+      "stage": "G",
+      "requirement": "答辩 PPT / Demo 脚本准备完成",
+      "status": "complete",
+      "evidence": "PPT/Demo artifact",
+      "detail": "ppt_or_demo_detected=True",
+      "final_gate": false
+    },
+    {
+      "stage": "G",
+      "requirement": "答辩常见问题与证据边界文档准备完成",
+      "status": "complete",
+      "evidence": "docs/defense_qa.md",
+      "detail": "defense_qa_detected=True",
+      "final_gate": false
+    }
+  ],
+  "final_gates_open": [
+    {
+      "stage": "B",
+      "requirement": "真实昇腾 NPU 官方 runner 已跑通",
+      "status": "external_required",
+      "evidence": "outputs/reports/npu_cloud_result_verification.json",
+      "detail": "runner_device=cpu project_npu_verified=False candidate_group_npu_verified=False cloud_verification_status=weak_or_local_evidence",
+      "final_gate": true
+    },
+    {
+      "stage": "C",
+      "requirement": "P0 任务具备真实 NPU correctness/Pass@4 证据",
+      "status": "external_required",
+      "evidence": "outputs/reports/npu_cloud_result_verification.json",
+      "detail": "task_count=2 npu_verified=False",
+      "final_gate": true
+    },
+    {
+      "stage": "C",
+      "requirement": "真实 NPU 失败案例进入 failure case library",
+      "status": "external_required",
+      "evidence": "data/failure_cases/index.json",
+      "detail": "npu_verified_failure_cases=0",
+      "final_gate": true
+    },
+    {
+      "stage": "E",
+      "requirement": "真实 NPU 性能指标 speedup_i / fast_p 可用于复赛报告",
+      "status": "external_required",
+      "evidence": "outputs/reports/npu_cloud_result_verification.json",
+      "detail": "task_fast_1_0=0.5 task_fast_1_1=0.375 npu_verified=False",
+      "final_gate": true
+    }
+  ]
+}

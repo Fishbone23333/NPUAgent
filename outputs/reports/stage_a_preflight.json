@@ -1,0 +1,195 @@
+{
+  "stage": "A",
+  "description": "Local preflight before Ascend NPU cloud runner validation.",
+  "team_prefix": "rag_agent_repaired_group",
+  "candidate_count": 4,
+  "passed": true,
+  "commands": [
+    {
+      "name": "unit_tests",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 1.133s\n\nOK\n",
+      "skipped": false,
+      "passed": true
+    },
+    {
+      "name": "validate:rag_agent_repaired_group_cand1.tar.gz",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite\\tools\\validate_submission.py",
+        "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand1.tar.gz",
+        "--bench-dir",
+        "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite"
+      ],
+      "returncode": 0,
+      "stdout": "[OK] 验证通过: rag_agent_repaired_group_cand1\n",
+      "stderr": "",
+      "skipped": false,
+      "passed": true
+    },
+    {
+      "name": "validate:rag_agent_repaired_group_cand2.tar.gz",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite\\tools\\validate_submission.py",
+        "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand2.tar.gz",
+        "--bench-dir",
+        "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite"
+      ],
+      "returncode": 0,
+      "stdout": "[OK] 验证通过: rag_agent_repaired_group_cand2\n",
+      "stderr": "",
+      "skipped": false,
+      "passed": true
+    },
+    {
+      "name": "validate:rag_agent_repaired_group_cand3.tar.gz",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite\\tools\\validate_submission.py",
+        "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand3.tar.gz",
+        "--bench-dir",
+        "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite"
+      ],
+      "returncode": 0,
+      "stdout": "[OK] 验证通过: rag_agent_repaired_group_cand3\n",
+      "stderr": "",
+      "skipped": false,
+      "passed": true
+    },
+    {
+      "name": "validate:rag_agent_repaired_group_cand4.tar.gz",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite\\tools\\validate_submission.py",
+        "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand4.tar.gz",
+        "--bench-dir",
+        "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite"
+      ],
+      "returncode": 0,
+      "stdout": "[OK] 验证通过: rag_agent_repaired_group_cand4\n",
+      "stderr": "",
+      "skipped": false,
+      "passed": true
+    },
+    {
+      "name": "project_status_report",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "D:\\pyproject\\NPUAgent\\scripts\\generate_project_status_report.py"
+      ],
+      "returncode": 0,
+      "stdout": "Wrote project status metrics: D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.json\nWrote project status report: D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.md\ntasks=13 npu_verified=False\n",
+      "stderr": "",
+      "skipped": false,
+      "passed": true
+    },
+    {
+      "name": "ai_asset_usage_report",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "D:\\pyproject\\NPUAgent\\scripts\\generate_ai_asset_usage_report.py"
+      ],
+      "returncode": 0,
+      "stdout": "Wrote AI asset usage JSON: D:\\pyproject\\NPUAgent\\outputs\\reports\\ai_asset_usage.json\nWrote AI asset usage report: D:\\pyproject\\NPUAgent\\outputs\\reports\\ai_asset_usage.md\nasset_references=1446 unique_assets=14 asset_index_coverage=0.88\n",
+      "stderr": "",
+      "skipped": false,
+      "passed": true
+    },
+    {
+      "name": "llm_backend_readiness",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "D:\\pyproject\\NPUAgent\\scripts\\check_llm_backend.py"
+      ],
+      "returncode": 0,
+      "stdout": "status=missing_env\nbackend=openai-compatible\nconfig_complete=False\nsmoke_passed=False\nbackend_verified_for_competition=False\njson=D:\\pyproject\\NPUAgent\\outputs\\reports\\llm_backend_readiness.json\nreport=D:\\pyproject\\NPUAgent\\outputs\\reports\\llm_backend_readiness.md\n",
+      "stderr": "",
+      "skipped": false,
+      "passed": true
+    },
+    {
+      "name": "benchmark_generation_coverage",
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "D:\\pyproject\\NPUAgent\\scripts\\generate_benchmark_coverage_report.py"
+      ],
+      "returncode": 0,
+      "stdout": "status=complete\ncoverage_ready=True\nmanifest_task_count=13\ntemplate_covered_count=13\njson=D:\\pyproject\\NPUAgent\\outputs\\reports\\benchmark_generation_coverage.json\nreport=D:\\pyproject\\NPUAgent\\outputs\\reports\\benchmark_generation_coverage.md\n",
+      "stderr": "",
+      "skipped": false,
+      "passed": true
+    }
+  ],
+  "gates": [
+    {
+      "name": "package_exists",
+      "passed": true,
+      "detail": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand1.tar.gz"
+    },
+    {
+      "name": "package_exists",
+      "passed": true,
+      "detail": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand2.tar.gz"
+    },
+    {
+      "name": "package_exists",
+      "passed": true,
+      "detail": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand3.tar.gz"
+    },
+    {
+      "name": "package_exists",
+      "passed": true,
+      "detail": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand4.tar.gz"
+    },
+    {
+      "name": "benchmark_manifest_ready",
+      "passed": true,
+      "detail": "task_count=13"
+    },
+    {
+      "name": "asset_index_ready",
+      "passed": true,
+      "detail": "document_count=16"
+    },
+    {
+      "name": "candidate_group_summary_available",
+      "passed": true,
+      "detail": "team_prefix=rag_agent task_count=2"
+    },
+    {
+      "name": "npu_verification_boundary_consistent",
+      "passed": true,
+      "detail": "runner_device=cpu npu_verified=False candidate_group_devices=['cpu'] candidate_group_npu_verified=False"
+    },
+    {
+      "name": "unverified_report_warning_present",
+      "passed": true,
+      "detail": "report must explicitly warn when no real NPU runner result is available"
+    },
+    {
+      "name": "ai_asset_usage_report_available",
+      "passed": true,
+      "detail": "reference_count=1446"
+    },
+    {
+      "name": "llm_backend_readiness_report_available",
+      "passed": true,
+      "detail": "status=missing_env backend_verified_for_competition=False"
+    },
+    {
+      "name": "benchmark_generation_coverage_ready",
+      "passed": true,
+      "detail": "manifest_task_count=13 template_covered_count=13 teams_ready=True"
+    }
+  ]
+}

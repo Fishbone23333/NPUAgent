@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "benchmark_id": "seed_elementwise_add",
+      "op_name": "add",
+      "backend": "python_seed_reference",
+      "repeats": 20,
+      "latency_ms": 0.0005349982529878616,
+      "throughput": 1869164.9821568457,
+      "output_preview": [
+        4.0,
+        3.0,
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "benchmark_id": "seed_broadcast_add",
+      "op_name": "broadcast_add",
+      "backend": "python_seed_reference",
+      "repeats": 20,
+      "latency_ms": 0.0007399998139590025,
+      "throughput": 1351351.6910902928,
+      "output_preview": [
+        [
+          1.5,
+          1.0,
+          5.0
+        ],
+        [
+          4.5,
+          4.0,
+          8.0
+        ]
+      ]
+    },
+    {
+      "benchmark_id": "seed_reduce_sum",
+      "op_name": "reduce_sum",
+      "backend": "python_seed_reference",
+      "repeats": 20,
+      "latency_ms": 0.0003649998689070344,
+      "throughput": 2739727.011394353,
+      "output_preview": [
+        6.0,
+        15.0
+      ]
+    }
+  ]
+}

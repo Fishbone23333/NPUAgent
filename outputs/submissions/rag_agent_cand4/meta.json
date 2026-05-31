@@ -1,0 +1,22 @@
+{
+  "team_name": "rag_agent_cand4",
+  "group_name": "rag_agent",
+  "candidate_index": 4,
+  "candidate_count": 4,
+  "description": "Candidate-group submission for Pass@4 evaluation.",
+  "generated_cases": [
+    "t1_fused_silu_and_mul",
+    "t1_gelu",
+    "t1_matmul_basic",
+    "t1_matmul_biasadd",
+    "t1_sigmoid_scale_sum",
+    "t1_softmax",
+    "t2_add_rmsnorm_cast",
+    "t2_add_rmsnorm_quant",
+    "t2_moe_topk_softmax",
+    "t2_rope",
+    "t3_causal_conv1d",
+    "t3_decode_mla",
+    "t3_layernorm_gated"
+  ]
+}

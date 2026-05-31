@@ -1,0 +1,77 @@
+{
+  "created_at_utc": "2026-05-31T11:30:30.539692+00:00",
+  "status": "missing_profile",
+  "profile_path": "D:\\pyproject\\NPUAgent\\data\\project_profile.json",
+  "profile_exists": false,
+  "ready_to_generate_application": false,
+  "manual_required": true,
+  "invalid": false,
+  "counts_by_status": {
+    "default_ok": 3,
+    "manual_required": 5
+  },
+  "required_field_count": 5,
+  "optional_field_count": 3,
+  "field_checks": [
+    {
+      "field": "team_name",
+      "label": "团队名称",
+      "status": "manual_required",
+      "detail": "profile 文件不存在",
+      "masked_value": ""
+    },
+    {
+      "field": "contact_name",
+      "label": "联系人",
+      "status": "manual_required",
+      "detail": "profile 文件不存在",
+      "masked_value": ""
+    },
+    {
+      "field": "contact_email",
+      "label": "联系邮箱",
+      "status": "manual_required",
+      "detail": "profile 文件不存在",
+      "masked_value": ""
+    },
+    {
+      "field": "affiliation",
+      "label": "学校/单位",
+      "status": "manual_required",
+      "detail": "profile 文件不存在",
+      "masked_value": ""
+    },
+    {
+      "field": "gitlink_repo",
+      "label": "GitLink 仓库",
+      "status": "manual_required",
+      "detail": "profile 文件不存在",
+      "masked_value": ""
+    }
+  ],
+  "optional_checks": [
+    {
+      "field": "requested_npu",
+      "label": "NPU 资源诉求",
+      "status": "default_ok",
+      "detail": "profile 文件不存在，将使用默认诉求",
+      "masked_value": ""
+    },
+    {
+      "field": "requested_model_api",
+      "label": "模型 API 诉求",
+      "status": "default_ok",
+      "detail": "profile 文件不存在，将使用默认诉求",
+      "masked_value": ""
+    },
+    {
+      "field": "requested_duration",
+      "label": "资源使用周期",
+      "status": "default_ok",
+      "detail": "profile 文件不存在，将使用默认诉求",
+      "masked_value": ""
+    }
+  ],
+  "raw_values_included": false,
+  "privacy_note": "This report intentionally stores only status and masked previews. Do not include raw contact information in shared cloud handoff artifacts."
+}

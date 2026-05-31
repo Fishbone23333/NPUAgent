@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NPUAgent Benchmark Manifest",
+  "type": "object",
+  "required": ["schema_version", "source", "status", "tasks"],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "synced_at": {
+      "type": ["string", "null"]
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "benchmark_id",
+          "op_name",
+          "op_type",
+          "problem_path",
+          "reference_impl",
+          "input_spec",
+          "output_spec",
+          "dtype",
+          "shape",
+          "baseline_cmd",
+          "baseline_latency_ms",
+          "tags"
+        ],
+        "properties": {
+          "benchmark_id": {
+            "type": "string"
+          },
+          "op_name": {
+            "type": "string"
+          },
+          "op_type": {
+            "type": "string"
+          },
+          "problem_path": {
+            "type": ["string", "null"]
+          },
+          "reference_impl": {
+            "type": "string"
+          },
+          "input_spec": {
+            "type": "array"
+          },
+          "output_spec": {
+            "type": "object"
+          },
+          "dtype": {
+            "type": "string"
+          },
+          "shape": {
+            "type": "array"
+          },
+          "baseline_cmd": {
+            "type": ["string", "null"]
+          },
+          "baseline_latency_ms": {
+            "type": ["number", "null"]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

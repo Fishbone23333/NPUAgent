@@ -1,0 +1,10 @@
+{
+  "team_name": "待补充",
+  "contact_name": "待补充",
+  "contact_email": "待补充",
+  "affiliation": "待补充",
+  "gitlink_repo": "待补充",
+  "requested_npu": "昇腾 NPU 云主机，需可运行 CANN、MindSpore/AKG、torch_npu 和官方 Benchmark runner",
+  "requested_model_api": "OpenAI-compatible 模型 API，用于真实 LLM 候选生成、Prompt 消融和修复策略生成",
+  "requested_duration": "初始 2 周，覆盖 P0 首跑、失败修复复测和复赛前性能实验"
+}

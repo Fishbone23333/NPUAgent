@@ -1,0 +1,83 @@
+{
+  "input_json": "outputs\\metrics\\imported_runner_runner_report_sample.json",
+  "team": "rag_agent_repaired_iter",
+  "base_team": "rag_agent",
+  "candidate_count": 2,
+  "fix_plan": {
+    "failed_count": 1,
+    "error_type_counts": {
+      "wrong_result": 1
+    },
+    "suggestions": [
+      {
+        "benchmark_id": "t1_softmax",
+        "candidate_id": "rule_based_agent_t1_softmax",
+        "error_type": "wrong_result",
+        "severity": "high",
+        "summary": "Candidate ran but did not match the reference output.",
+        "likely_causes": [
+          "Shape, axis, broadcast, or keepdims semantics do not match the reference.",
+          "Numerical formula differs from the reference implementation.",
+          "Softmax dimension or numerical stabilization differs from the reference."
+        ],
+        "actions": [
+          "Compare output shape against the reference before checking values.",
+          "Check dtype conversion and accumulation dtype.",
+          "Create a small deterministic input for manual verification.",
+          "Use the same dim argument as the reference Model.",
+          "Use a numerically stable softmax formulation or torch.softmax first."
+        ],
+        "regression_tests": [
+          "Add one tiny deterministic tensor case.",
+          "Add one real Benchmark shape case.",
+          "Track max_abs_error and max_rel_error after repair."
+        ],
+        "prompt_hint": "Repair t1_softmax by preserving reference semantics for softmax; do not optimize until correctness passes."
+      }
+    ]
+  },
+  "repair_metadata": {
+    "team": "rag_agent_repaired_iter",
+    "base_team": "rag_agent",
+    "written_files": [
+      "outputs\\submissions\\rag_agent_repaired_iter\\t1\\softmax.py"
+    ],
+    "repairs": [
+      {
+        "benchmark_id": "t1_softmax",
+        "source_candidate_id": "rule_based_agent_t1_softmax",
+        "repair_candidate_id": "rule_based_agent_t1_softmax_repair_1",
+        "error_type": "wrong_result",
+        "source": "rule_based_repair_template",
+        "code": "import torch\nimport torch.nn as nn\n\n\nclass ModelNew(nn.Module):\n    def __init__(self, dim=-1):\n        super(ModelNew, self).__init__()\n        self.dim = dim\n\n    def forward(self, input_tensor):\n        shifted = input_tensor - torch.max(input_tensor, dim=self.dim, keepdim=True).values\n        numerator = torch.exp(shifted)\n        denominator = torch.sum(numerator, dim=self.dim, keepdim=True)\n        return numerator / denominator\n",
+        "prompt_hint": "Repair t1_softmax by preserving reference semantics for softmax; do not optimize until correctness passes.",
+        "actions": [
+          "Compare output shape against the reference before checking values.",
+          "Check dtype conversion and accumulation dtype.",
+          "Create a small deterministic input for manual verification.",
+          "Use the same dim argument as the reference Model.",
+          "Use a numerically stable softmax formulation or torch.softmax first."
+        ],
+        "regression_tests": [
+          "Add one tiny deterministic tensor case.",
+          "Add one real Benchmark shape case.",
+          "Track max_abs_error and max_rel_error after repair."
+        ]
+      }
+    ]
+  },
+  "package_output": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_iter.tar.gz",
+  "validation": {
+    "status": "pass",
+    "returncode": 0,
+    "stdout": "[OK] 验证通过: rag_agent_repaired_iter\n",
+    "stderr": "",
+    "command": [
+      "D:\\anaconda\\python.exe",
+      "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite\\tools\\validate_submission.py",
+      "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_iter.tar.gz",
+      "--bench-dir",
+      "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite"
+    ]
+  }
+}

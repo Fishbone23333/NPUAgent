@@ -1,0 +1,196 @@
+{
+  "status": "processed_but_not_competition_evidence",
+  "team_prefix": "rag_agent",
+  "runner_dir": "tests\\fixtures\\candidate_group_runner_reports",
+  "environment_path": "outputs\\reports\\npu_environment.json",
+  "group_summary": {
+    "task_count": 2,
+    "candidate_count": 8,
+    "task_pass_at_4": 1.0,
+    "task_fast_1_0": 0.5,
+    "task_fast_1_1": 0.375,
+    "task_fast_1_2": 0.125,
+    "devices": [
+      "cpu"
+    ],
+    "npu_verified": false
+  },
+  "verification": {
+    "status": "weak_or_local_evidence",
+    "team_prefix": "rag_agent",
+    "candidate_count": 4,
+    "runner_dir": "tests\\fixtures\\candidate_group_runner_reports",
+    "min_task_count": 1,
+    "accepted_for_competition_metrics": false,
+    "checks": [
+      {
+        "name": "environment_ready_for_official_runner",
+        "passed": false,
+        "detail": "ready_for_official_runner=False torch_npu_available=False device_count=None",
+        "final_gate": true
+      },
+      {
+        "name": "candidate_runner_json_complete",
+        "passed": false,
+        "detail": "candidate_count=4 missing_teams=[] devices=['cpu']",
+        "final_gate": true
+      },
+      {
+        "name": "candidate_group_summary_npu_verified",
+        "passed": false,
+        "detail": "npu_verified=False devices=['cpu']",
+        "final_gate": true
+      },
+      {
+        "name": "candidate_group_has_required_task_count",
+        "passed": true,
+        "detail": "task_count=2 min_task_count=1",
+        "final_gate": true
+      },
+      {
+        "name": "candidate_group_has_no_missing_teams",
+        "passed": true,
+        "detail": "missing_teams=[]",
+        "final_gate": true
+      }
+    ],
+    "final_gates_open": [
+      {
+        "name": "environment_ready_for_official_runner",
+        "passed": false,
+        "detail": "ready_for_official_runner=False torch_npu_available=False device_count=None",
+        "final_gate": true
+      },
+      {
+        "name": "candidate_runner_json_complete",
+        "passed": false,
+        "detail": "candidate_count=4 missing_teams=[] devices=['cpu']",
+        "final_gate": true
+      },
+      {
+        "name": "candidate_group_summary_npu_verified",
+        "passed": false,
+        "detail": "npu_verified=False devices=['cpu']",
+        "final_gate": true
+      }
+    ],
+    "environment_ready": false,
+    "summary": {
+      "task_count": 2,
+      "candidate_count": 8,
+      "task_pass_at_4": 1.0,
+      "task_fast_1_0": 0.5,
+      "task_fast_1_1": 0.375,
+      "task_fast_1_2": 0.125,
+      "devices": [
+        "cpu"
+      ],
+      "npu_verified": false,
+      "missing_teams": []
+    },
+    "candidate_reports": [
+      {
+        "team_name": "rag_agent_cand1",
+        "candidate_team_name": "rag_agent_cand1",
+        "candidate_index": 1,
+        "device": "cpu",
+        "missing": false,
+        "case_count": 2,
+        "schema_ok": true
+      },
+      {
+        "team_name": "rag_agent_cand2",
+        "candidate_team_name": "rag_agent_cand2",
+        "candidate_index": 2,
+        "device": "cpu",
+        "missing": false,
+        "case_count": 2,
+        "schema_ok": true
+      },
+      {
+        "team_name": "rag_agent_cand3",
+        "candidate_team_name": "rag_agent_cand3",
+        "candidate_index": 3,
+        "device": "cpu",
+        "missing": false,
+        "case_count": 2,
+        "schema_ok": true
+      },
+      {
+        "team_name": "rag_agent_cand4",
+        "candidate_team_name": "rag_agent_cand4",
+        "candidate_index": 4,
+        "device": "cpu",
+        "missing": false,
+        "case_count": 2,
+        "schema_ok": true
+      }
+    ],
+    "npu_score_boundary": "Only accepted_for_competition_metrics results should be used in Pass@4, speedup_i, fast_p, project book, or answer slides. CPU fixtures, dry-runs, and device-only weak evidence are engineering checks only."
+  },
+  "failure_library": {
+    "case_count": 3,
+    "npu_verified_count": 0,
+    "error_type_counts": {
+      "wrong_result": 3
+    }
+  },
+  "artifacts": [
+    {
+      "name": "rag_agent_candidate_group_summary",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\metrics\\rag_agent_candidate_group_summary.json"
+    },
+    {
+      "name": "rag_agent_candidate_group_summary",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\rag_agent_candidate_group_summary.md"
+    },
+    {
+      "name": "npu_cloud_result_verification",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_cloud_result_verification.json"
+    },
+    {
+      "name": "npu_cloud_result_verification",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_cloud_result_verification.md"
+    },
+    {
+      "name": "t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result",
+      "path": "D:\\pyproject\\NPUAgent\\data\\failure_cases\\t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.json"
+    },
+    {
+      "name": "t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result",
+      "path": "D:\\pyproject\\NPUAgent\\docs\\failure_cases\\t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md"
+    },
+    {
+      "name": "t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result",
+      "path": "D:\\pyproject\\NPUAgent\\data\\failure_cases\\t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.json"
+    },
+    {
+      "name": "t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result",
+      "path": "D:\\pyproject\\NPUAgent\\docs\\failure_cases\\t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md"
+    },
+    {
+      "name": "t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result",
+      "path": "D:\\pyproject\\NPUAgent\\data\\failure_cases\\t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.json"
+    },
+    {
+      "name": "t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result",
+      "path": "D:\\pyproject\\NPUAgent\\docs\\failure_cases\\t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md"
+    },
+    {
+      "name": "index",
+      "path": "D:\\pyproject\\NPUAgent\\data\\failure_cases\\index.json"
+    },
+    {
+      "name": "index",
+      "path": "D:\\pyproject\\NPUAgent\\docs\\failure_cases\\index.md"
+    },
+    {
+      "name": "project_status_report",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.json"
+    },
+    {
+      "name": "project_status_report",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.md"
+    }
+  ]
+}

@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NPUAgent 项目介绍 · AKG/AIKG-first 算子生成 Agent</title>
+  <style>
+    :root {
+      --paper: #fafaf8;
+      --ink: #0a0a0a;
+      --grey-1: #f0f0ee;
+      --grey-2: #d4d4d2;
+      --grey-3: #737373;
+      --accent: #002fa7;
+      --accent-on: #ffffff;
+      --sans: "Inter", "Helvetica Neue", "Helvetica", "Segoe UI", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.low-power * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    #deck {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      width: 1000vw;
+      height: 100vh;
+      transition: transform 700ms cubic-bezier(.2, 0, .2, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      flex: 0 0 100vw;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 5.6vh 5vw 6vh;
+    }
+
+    .slide.dark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .slide.accent {
+      background: var(--accent);
+      color: var(--accent-on);
+    }
+
+    .canvas-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3.6vh;
+    }
+
+    .chrome-min {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 4vw;
+      font-family: var(--mono);
+      font-size: max(10px, .76vw);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: currentColor;
+      opacity: .68;
+    }
+
+    .accent .chrome-min {
+      opacity: .78;
+    }
+
+    .t-meta,
+    .t-cat {
+      font-family: var(--mono);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .t-meta {
+      font-size: max(10px, .78vw);
+      color: var(--grey-3);
+    }
+
+    .dark .t-meta,
+    .accent .t-meta {
+      color: rgba(255, 255, 255, .68);
+    }
+
+    .t-cat {
+      font-size: max(11px, .84vw);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .accent .t-cat {
+      color: var(--accent-on);
+    }
+
+    .h-hero {
+      margin: 0;
+      font-size: min(10vw, 17vh);
+      line-height: .92;
+      letter-spacing: -.045em;
+      font-weight: 200;
+    }
+
+    .h-xl {
+      margin: 0;
+      font-size: min(6.4vw, 11.2vh);
+      line-height: .96;
+      letter-spacing: -.035em;
+      font-weight: 200;
+    }
+
+    .h-statement {
+      margin: 0;
+      font-size: min(8.6vw, 14.8vh);
+      line-height: .94;
+      letter-spacing: -.04em;
+      font-weight: 200;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 58ch;
+      font-size: max(18px, 1.42vw);
+      line-height: 1.52;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .dark .lead {
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .accent .lead {
+      color: rgba(255, 255, 255, .86);
+    }
+
+    .body {
+      margin: 0;
+      font-size: max(13px, 1vw);
+      line-height: 1.58;
+      font-weight: 300;
+      color: #525252;
+    }
+
+    .dark .body {
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .rule {
+      height: 1px;
+      background: currentColor;
+      opacity: .18;
+    }
+
+    .rule.accent {
+      height: 2px;
+      background: var(--accent);
+      opacity: 1;
+    }
+
+    .accent .rule {
+      background: rgba(255, 255, 255, .32);
+      opacity: 1;
+    }
+
+    .accent-word {
+      color: var(--accent);
+    }
+
+    .accent .accent-word {
+      color: var(--accent-on);
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .cover-grid {
+      flex: 1;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 3vh;
+    }
+
+    .cover-bottom {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 4vw;
+      border-top: 1px solid rgba(255, 255, 255, .24);
+      padding-top: 2.4vh;
+    }
+
+    .content-grid {
+      flex: 1;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 7vh;
+      min-height: 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4vw;
+      min-height: 0;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2vw;
+      min-height: 0;
+    }
+
+    .four-col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.4vw;
+      min-height: 0;
+    }
+
+    .six-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 1.5vw;
+      min-height: 0;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 1vw;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--grey-1);
+      padding: 2.2vh 1.5vw;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2vh;
+      border-top: 1px solid var(--grey-2);
+    }
+
+    .card.dark {
+      background: var(--ink);
+      color: var(--paper);
+      border-top-color: var(--paper);
+    }
+
+    .card.accent {
+      background: var(--accent);
+      color: var(--accent-on);
+      border-top-color: var(--accent-on);
+    }
+
+    .card .num {
+      font-family: var(--mono);
+      font-size: max(11px, .8vw);
+      letter-spacing: .16em;
+      color: var(--grey-3);
+    }
+
+    .card.accent .num,
+    .card.dark .num {
+      color: rgba(255, 255, 255, .72);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: max(20px, 1.8vw);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      font-weight: 300;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: max(12px, .95vw);
+      line-height: 1.55;
+      font-weight: 300;
+      color: #525252;
+    }
+
+    .card.accent p,
+    .card.dark p {
+      color: rgba(255, 255, 255, .76);
+    }
+
+    .mega {
+      font-family: var(--sans);
+      font-size: min(12.4vw, 17vh);
+      line-height: .82;
+      letter-spacing: -.055em;
+      font-weight: 200;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 1vh;
+      border-top: 1px solid currentColor;
+      padding-top: 1.2vh;
+    }
+
+    .kpi .value {
+      font-size: min(5.4vw, 8.6vh);
+      line-height: .9;
+      letter-spacing: -.04em;
+      font-weight: 200;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi .label {
+      font-family: var(--mono);
+      font-size: max(10px, .72vw);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--grey-3);
+    }
+
+    .timeline {
+      position: relative;
+      align-self: center;
+      width: 100%;
+      height: 50vh;
+      border-top: 1px solid var(--grey-2);
+      border-bottom: 1px solid var(--grey-2);
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: var(--ink);
+    }
+
+    .node {
+      position: absolute;
+      top: 50%;
+      width: 18%;
+      transform: translateY(-50%);
+    }
+
+    .node::before {
+      content: "";
+      display: block;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      margin-bottom: 1.2vh;
+    }
+
+    .node.up {
+      transform: translateY(-100%);
+    }
+
+    .node.down {
+      transform: translateY(6%);
+    }
+
+    .node .yr {
+      font-family: var(--mono);
+      letter-spacing: .14em;
+      color: var(--accent);
+      font-size: max(11px, .82vw);
+    }
+
+    .node .name {
+      margin-top: .8vh;
+      font-size: max(18px, 1.5vw);
+      line-height: 1.15;
+      font-weight: 300;
+      letter-spacing: -.015em;
+    }
+
+    .node .desc {
+      margin-top: .8vh;
+      font-size: max(11px, .84vw);
+      line-height: 1.45;
+      color: #525252;
+      font-weight: 300;
+    }
+
+    .loop {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 4vw;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .loop-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2vh;
+    }
+
+    .loop-steps .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.2vw;
+      align-items: start;
+      padding: 1.6vh 0;
+      border-top: 1px solid var(--grey-2);
+    }
+
+    .loop-steps .idx {
+      font-family: var(--mono);
+      color: var(--accent);
+      letter-spacing: .16em;
+    }
+
+    .loop-box {
+      position: relative;
+      min-height: 48vh;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .loop-box::before,
+    .loop-box::after {
+      content: "";
+      position: absolute;
+      border: 1px solid var(--grey-2);
+    }
+
+    .loop-box::before {
+      inset: 8%;
+    }
+
+    .loop-box::after {
+      inset: 18%;
+      border-color: var(--accent);
+    }
+
+    .loop-word {
+      font-size: min(8vw, 14vh);
+      line-height: .9;
+      letter-spacing: -.05em;
+      font-weight: 200;
+      color: var(--accent);
+    }
+
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 3vw;
+      min-height: 0;
+    }
+
+    .duo-line {
+      background: var(--grey-2);
+    }
+
+    .ledger {
+      flex: 1;
+      display: grid;
+      grid-template-rows: repeat(5, 1fr);
+      min-height: 0;
+      border-top: 1px solid var(--grey-2);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 22vw 1fr auto;
+      gap: 3vw;
+      align-items: center;
+      border-bottom: 1px solid var(--grey-2);
+    }
+
+    .ledger-num {
+      font-size: min(8.5vw, 12vh);
+      line-height: .85;
+      letter-spacing: -.05em;
+      font-weight: 200;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-label {
+      font-size: max(18px, 1.7vw);
+      line-height: 1.2;
+      font-weight: 300;
+      letter-spacing: -.015em;
+    }
+
+    .ledger-tag {
+      font-family: var(--mono);
+      color: var(--grey-3);
+      letter-spacing: .16em;
+      font-size: max(10px, .72vw);
+      text-transform: uppercase;
+    }
+
+    .closing {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+    }
+
+    .closing-left {
+      background: var(--accent);
+      color: var(--accent-on);
+      padding: 5.6vh 3.6vw 4.4vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .closing-right {
+      padding: 5.6vh 3.6vw 4.4vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .takeaway {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2vw;
+      padding: 2.2vh 0;
+      border-top: 1px solid var(--grey-2);
+    }
+
+    .takeaway:last-child {
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .takeaway .n {
+      font-size: min(4.6vw, 7.8vh);
+      line-height: .9;
+      font-weight: 200;
+      color: var(--accent);
+    }
+
+    .nav {
+      position: fixed;
+      right: 2vw;
+      bottom: 2vh;
+      z-index: 30;
+      display: flex;
+      gap: .5vw;
+      align-items: center;
+    }
+
+    .dot {
+      width: 22px;
+      height: 2px;
+      background: var(--grey-2);
+    }
+
+    .dot.active {
+      background: var(--accent);
+      height: 4px;
+    }
+
+    .hint {
+      position: fixed;
+      left: 2vw;
+      bottom: 2vh;
+      z-index: 30;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: var(--grey-3);
+      text-transform: uppercase;
+    }
+
+    .accent ~ .hint,
+    .dark ~ .hint {
+      color: var(--grey-3);
+    }
+
+    .index {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      background: rgba(250, 250, 248, .96);
+      padding: 5vh 5vw;
+      overflow: auto;
+    }
+
+    .index.open {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1vw;
+    }
+
+    .thumb {
+      min-height: 18vh;
+      border-top: 2px solid var(--accent);
+      background: var(--grey-1);
+      padding: 1.4vh 1vw;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .thumb .tn {
+      font-family: var(--mono);
+      letter-spacing: .16em;
+      color: var(--accent);
+      font-size: 10px;
+    }
+
+    .thumb .tt {
+      font-size: max(15px, 1.05vw);
+      line-height: 1.15;
+      font-weight: 300;
+    }
+
+    @media (max-width: 760px) {
+      .slide {
+        padding: 4vh 5vw 7vh;
+      }
+
+      .h-hero {
+        font-size: min(16vw, 14vh);
+      }
+
+      .h-xl,
+      .h-statement {
+        font-size: min(10vw, 10vh);
+      }
+
+      .two-col,
+      .three-col,
+      .four-col,
+      .six-grid,
+      .matrix-grid,
+      .loop,
+      .duo,
+      .closing {
+        grid-template-columns: 1fr;
+      }
+
+      .six-grid,
+      .matrix-grid {
+        grid-template-rows: none;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 1vh;
+        padding: 1.6vh 0;
+      }
+
+      .index.open {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="deck">
+    <section class="slide accent" data-layout="SWISS-COVER-ASCII" data-title="封面">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>NPUAgent · MindSpore Track2</div>
+          <div>01 / 10</div>
+        </div>
+        <div class="cover-grid">
+          <div class="t-meta">AKG / AIKG-first · Operator Generation Agent</div>
+          <h1 class="h-hero">让 Agent<br>生成 <span class="accent-word">NPU</span> 算子</h1>
+          <div class="cover-bottom">
+            <p class="lead">基于 RAG、多 Agent、候选组 Pass@4、官方 Benchmark runner 和受控证据晋升的昇腾 NPU 算子自动生成系统。</p>
+            <div class="t-meta">本地链路已跑通 · 真实 NPU 证据仍是最终门槛 · 2026-05-31</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="S18" data-title="为什么现在">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>Context · Why Now</div>
+          <div>02 / 10</div>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="t-meta">Competition Requirement</div>
+            <h2 class="h-xl">这不是写一个算子,而是证明一条生成链路</h2>
+          </div>
+          <div class="three-col">
+            <div class="card">
+              <div class="num">01 / 生成</div>
+              <h3>从问题描述到 ModelNew</h3>
+              <p>Agent 需要理解 Benchmark 的 shape、dtype、接口和数值约束,产出可提交实现。</p>
+              <div class="mega">13</div>
+            </div>
+            <div class="card">
+              <div class="num">02 / 验证</div>
+              <h3>真实 NPU runner 才能算成绩</h3>
+              <p>本地 static、fixture、dry-run 都只是工程证据,不能写成比赛正确率或性能成绩。</p>
+              <div class="mega">L3</div>
+            </div>
+            <div class="card accent">
+              <div class="num">03 / 资产</div>
+              <h3>Skill Library 必须可复用</h3>
+              <p>Prompt、SKILL.md、failure cases 要被 Retriever/Fixer 实际引用,而不是答辩附件。</p>
+              <div class="mega" style="color:var(--accent-on)">30%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="S17" data-title="系统架构">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>System · Architecture</div>
+          <div>03 / 10</div>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="t-meta">Planner / Retriever / Coder / Fixer / Judge / Reporter</div>
+            <h2 class="h-xl">核心不是模型一次写对,而是闭环越来越会写</h2>
+          </div>
+          <div class="two-col">
+            <div class="six-grid">
+              <div class="card"><div class="num">01</div><h3>Planner</h3><p>解析算子语义、输入输出、shape、dtype 和验证重点。</p></div>
+              <div class="card"><div class="num">02</div><h3>Retriever</h3><p>检索 AKG 文档、Benchmark notes、Prompt、Skill 和 failure cases。</p></div>
+              <div class="card"><div class="num">03</div><h3>Coder</h3><p>生成 4 类策略候选: correctness、template、shape、performance。</p></div>
+              <div class="card"><div class="num">04</div><h3>Runner</h3><p>在官方 validator/runner 中获得 correctness 与 latency 证据。</p></div>
+              <div class="card"><div class="num">05</div><h3>Fixer</h3><p>把真实失败日志转成修复计划、规则和 repaired candidate group。</p></div>
+              <div class="card"><div class="num">06</div><h3>Reporter</h3><p>输出 Pass@4、speedup、AI 贡献、证据等级和答辩材料。</p></div>
+            </div>
+            <div class="loop-box">
+              <div class="loop-word">AGENT<br>LOOP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="S11" data-title="Pass@4">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>Benchmark · Pass@4 Design</div>
+          <div>04 / 10</div>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="t-meta">Official-runner compatible candidate group</div>
+            <h2 class="h-xl">4 个候选,拆成 4 个官方可评测队伍</h2>
+          </div>
+          <div class="timeline">
+            <div class="node up" style="left:0">
+              <div class="yr">STEP 01</div>
+              <div class="name">Manifest</div>
+              <div class="desc">读取 13 个 lite Benchmark case,保留 tier 与任务接口。</div>
+            </div>
+            <div class="node down" style="left:22%">
+              <div class="yr">STEP 02</div>
+              <div class="name">Candidate x4</div>
+              <div class="desc">每个 case 生成 4 种策略候选,不在单包里伪造多候选。</div>
+            </div>
+            <div class="node up" style="left:44%">
+              <div class="yr">STEP 03</div>
+              <div class="name">Team split</div>
+              <div class="desc">展开为 rag_agent_cand1..4,分别进入官方 runner。</div>
+            </div>
+            <div class="node down" style="left:66%">
+              <div class="yr">STEP 04</div>
+              <div class="name">Aggregate</div>
+              <div class="desc">按 task 聚合 Pass@1、Pass@4、fast_p 和失败类型。</div>
+            </div>
+            <div class="node up" style="left:82%">
+              <div class="yr">STEP 05</div>
+              <div class="name">Repair</div>
+              <div class="desc">repaired_group 再跑一轮,用真实失败闭环提升。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="S15" data-title="Benchmark 覆盖">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>Coverage · Lite Benchmark</div>
+          <div>05 / 10</div>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="t-meta">t1 / t2 / t3 · static generation coverage</div>
+            <h2 class="h-xl">当前全量 lite case 已有静态候选覆盖</h2>
+          </div>
+          <div>
+            <div class="matrix-grid">
+              <div class="card"><div class="num">t1</div><h3>gelu</h3></div>
+              <div class="card"><div class="num">t1</div><h3>softmax</h3></div>
+              <div class="card"><div class="num">t1</div><h3>matmul_basic</h3></div>
+              <div class="card"><div class="num">t1</div><h3>matmul_biasadd</h3></div>
+              <div class="card"><div class="num">t1</div><h3>fused_silu_mul</h3></div>
+              <div class="card"><div class="num">t1</div><h3>sigmoid_sum</h3></div>
+              <div class="card"><div class="num">t2</div><h3>rope</h3></div>
+              <div class="card"><div class="num">t2</div><h3>rmsnorm_cast</h3></div>
+              <div class="card"><div class="num">t2</div><h3>rmsnorm_quant</h3></div>
+              <div class="card"><div class="num">t2</div><h3>moe_topk</h3></div>
+              <div class="card"><div class="num">t3</div><h3>causal_conv1d</h3></div>
+              <div class="card accent"><div class="num">t3</div><h3>decode_mla / gated_ln</h3></div>
+            </div>
+            <div class="three-col" style="margin-top:4vh">
+              <div class="kpi"><div class="label">manifest cases</div><div class="value">13</div></div>
+              <div class="kpi"><div class="label">candidate records</div><div class="value">52</div></div>
+              <div class="kpi"><div class="label">strategies per case</div><div class="value">4</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="S14" data-title="AI 证据闭环">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>AI Evidence · RAG / Skill / Trace</div>
+          <div>06 / 10</div>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="t-meta">AI technology depth and skill assets</div>
+            <h2 class="h-xl">AI 贡献要可追溯,不是只说用了大模型</h2>
+          </div>
+          <div class="loop">
+            <div class="loop-steps">
+              <div class="step"><div class="idx">01</div><div><div class="t-cat">Trace</div><p class="body">记录 Planner 拆解、Retriever 上下文、候选策略和写入文件。</p></div></div>
+              <div class="step"><div class="idx">02</div><div><div class="t-cat">RAG</div><p class="body">Prompt、Skill、Benchmark notes、failure cases 被检索并写入候选元数据。</p></div></div>
+              <div class="step"><div class="idx">03</div><div><div class="t-cat">Fixer</div><p class="body">失败日志进入 repair plan,再生成 repaired candidate group。</p></div></div>
+              <div class="step"><div class="idx">04</div><div><div class="t-cat">Ablation</div><p class="body">后续用真实 NPU 比较 template、RAG、repair、LLM 后端的贡献。</p></div></div>
+            </div>
+            <div class="loop-box">
+              <div>
+                <div class="mega">1446</div>
+                <p class="lead" style="max-width:30ch">AI 资产引用记录。另有 440 条检索资产记录、14 个唯一资产被引用。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="S08" data-title="证据边界">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>Evidence · Boundary</div>
+          <div>07 / 10</div>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="t-meta">Do not mix local fixture with competition metrics</div>
+            <h2 class="h-xl">本地链路能证明工程能力,不能代替真实成绩</h2>
+          </div>
+          <div class="duo">
+            <div class="card">
+              <div class="num">LOCAL / CURRENT</div>
+              <h3>可以公开为工程证据</h3>
+              <p>107 个单元测试通过、Stage A preflight 通过、静态覆盖 13 个 case、云端交接包可校验、AI trace/report 可生成。</p>
+              <div class="rule"></div>
+              <p>本地 fixture 的 Pass@4/fast_p 只能用于流程演示和聚合逻辑验证。</p>
+            </div>
+            <div class="duo-line"></div>
+            <div class="card accent">
+              <div class="num">NPU / REQUIRED</div>
+              <h3>必须上云后才能声称</h3>
+              <p>真实 correctness、Pass@4、latency、speedup、fast_p、真实失败案例、修复收益、性能优化收益。</p>
+              <div class="rule"></div>
+              <p>只有 accepted_for_competition_metrics=true 的证据才能晋升到正式报告。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="S21" data-title="状态仪表盘">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>Status · Development Audit</div>
+          <div>08 / 10</div>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="t-meta">Audit is the source of truth</div>
+            <h2 class="h-xl">当前不是完成,而是本地门禁已进入上云状态</h2>
+          </div>
+          <div class="three-col">
+            <div class="kpi"><div class="label">audit checks</div><div class="value">27</div><p class="body">开发计划审计项总数。</p></div>
+            <div class="kpi"><div class="label">complete</div><div class="value">22</div><p class="body">本地工程、报告、打包、资源申请基础已完成。</p></div>
+            <div class="kpi"><div class="label">external gates</div><div class="value" style="color:var(--accent)">4</div><p class="body">真实 NPU runner、P0 Pass@4、真实失败、真实性能仍需外部资源。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="S20" data-title="近期路线">
+      <div class="canvas-card">
+        <div class="chrome-min">
+          <div>Roadmap · Next Actions</div>
+          <div>09 / 10</div>
+        </div>
+        <div class="canvas-card" style="gap:3vh">
+          <div>
+            <div class="t-meta">From local readiness to real NPU evidence</div>
+            <h2 class="h-xl">下一步只有一个中心:拿到真实 runner 证据</h2>
+          </div>
+          <div class="ledger">
+            <div class="ledger-row"><div class="ledger-num">01</div><div class="ledger-label">补齐团队信息,提交资源/API 申请包</div><div class="ledger-tag">manual</div></div>
+            <div class="ledger-row"><div class="ledger-num">02</div><div class="ledger-label">上传云端交接包,在昇腾环境执行 plan-only</div><div class="ledger-tag">cloud</div></div>
+            <div class="ledger-row"><div class="ledger-num">03</div><div class="ledger-label">运行官方 flow,回传 evidence bundle</div><div class="ledger-tag">runner</div></div>
+            <div class="ledger-row"><div class="ledger-num">04</div><div class="ledger-label">隔离导入和 promotion dry-run,拒绝弱证据</div><div class="ledger-tag">gate</div></div>
+            <div class="ledger-row"><div class="ledger-num">05</div><div class="ledger-label">用真实失败日志修复 P0,再扩展 t2/t3</div><div class="ledger-tag">repair</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-layout="SWISS-CLOSING-ASCII" data-title="收束">
+      <div class="closing">
+        <div class="closing-left">
+          <div class="chrome-min"><div>10 / 10</div><div>Closing</div></div>
+          <div>
+            <div class="t-meta">Manifesto</div>
+            <h2 class="h-statement">真实 NPU<br>证据才是<br>成绩</h2>
+          </div>
+          <div class="t-meta">NPUAgent · AKG/AIKG-first</div>
+        </div>
+        <div class="closing-right">
+          <div class="chrome-min"><div>Takeaways</div><div>03 Rules</div></div>
+          <div>
+            <div class="takeaway"><div class="n">01</div><div><h3>AKG-first 降低工程偏航</h3><p class="body">主线对齐 MindSpore/AKG/官方 Benchmark,TVM/Triton 只做参考和对照。</p></div></div>
+            <div class="takeaway"><div class="n">02</div><div><h3>Pass@4 必须官方 runner 兼容</h3><p class="body">4 个候选拆成 4 个队伍,按 task 聚合,不伪造提交格式。</p></div></div>
+            <div class="takeaway"><div class="n">03</div><div><h3>AI 贡献必须有证据链</h3><p class="body">Trace、RAG、Skill、Fixer、Judge 和 promotion manifest 共同支撑答辩。</p></div></div>
+          </div>
+          <div class="t-meta" style="text-align:right">End · awaiting real Ascend NPU run</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="hint">← → 翻页 · B 静态 · ESC 索引</div>
+  <div class="nav" id="nav"></div>
+  <div class="index" id="index"></div>
+
+  <script>
+    const deck = document.getElementById("deck");
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const nav = document.getElementById("nav");
+    const index = document.getElementById("index");
+    let current = 0;
+    let wheelLock = false;
+    let touchX = 0;
+
+    slides.forEach((slide, i) => {
+      const dot = document.createElement("button");
+      dot.className = "dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", `go to slide ${i + 1}`);
+      dot.addEventListener("click", () => go(i));
+      nav.appendChild(dot);
+
+      const thumb = document.createElement("button");
+      thumb.className = "thumb";
+      thumb.type = "button";
+      thumb.innerHTML = `<span class="tn">${String(i + 1).padStart(2, "0")}</span><span class="tt">${slide.dataset.title || "Slide"}</span>`;
+      thumb.addEventListener("click", () => {
+        index.classList.remove("open");
+        go(i);
+      });
+      index.appendChild(thumb);
+    });
+
+    function go(i) {
+      current = Math.max(0, Math.min(slides.length - 1, i));
+      deck.style.transform = `translateX(-${current * 100}vw)`;
+      Array.from(nav.children).forEach((dot, idx) => dot.classList.toggle("active", idx === current));
+      location.hash = `slide-${current + 1}`;
+    }
+
+    function step(delta) {
+      go(current + delta);
+    }
+
+    addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") step(1);
+      if (event.key === "ArrowLeft" || event.key === "PageUp") step(-1);
+      if (event.key.toLowerCase() === "b") document.body.classList.toggle("low-power");
+      if (event.key === "Escape") index.classList.toggle("open");
+    });
+
+    addEventListener("wheel", (event) => {
+      if (wheelLock || Math.abs(event.deltaY) < 20) return;
+      wheelLock = true;
+      step(event.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { wheelLock = false; }, 520);
+    }, { passive: true });
+
+    addEventListener("touchstart", (event) => {
+      touchX = event.touches[0].clientX;
+    }, { passive: true });
+
+    addEventListener("touchend", (event) => {
+      const dx = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    const fromHash = Number((location.hash.match(/slide-(\d+)/) || [])[1]);
+    go(Number.isFinite(fromHash) && fromHash > 0 ? fromHash - 1 : 0);
+  </script>
+</body>
+</html>

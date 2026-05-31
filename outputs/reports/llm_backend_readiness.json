@@ -1,0 +1,52 @@
+{
+  "created_at_utc": "2026-05-31T11:39:14.953994+00:00",
+  "backend": "openai-compatible",
+  "smoke_test_requested": false,
+  "env": [
+    {
+      "name": "NPUAGENT_LLM_BASE_URL",
+      "present": false,
+      "display_value": "<missing>",
+      "required": true
+    },
+    {
+      "name": "NPUAGENT_LLM_API_KEY",
+      "present": false,
+      "display_value": "<missing>",
+      "required": true
+    },
+    {
+      "name": "NPUAGENT_LLM_MODEL",
+      "present": false,
+      "display_value": "<missing>",
+      "required": true
+    },
+    {
+      "name": "NPUAGENT_LLM_TIMEOUT",
+      "present": false,
+      "display_value": "<missing>",
+      "required": false
+    },
+    {
+      "name": "NPUAGENT_LLM_TEMPERATURE",
+      "present": false,
+      "display_value": "<missing>",
+      "required": false
+    }
+  ],
+  "missing_required_env": [
+    "NPUAGENT_LLM_BASE_URL",
+    "NPUAGENT_LLM_API_KEY",
+    "NPUAGENT_LLM_MODEL"
+  ],
+  "config_complete": false,
+  "smoke_passed": false,
+  "code_extract_ok": false,
+  "backend_verified_for_competition": false,
+  "provider": "openai_compatible",
+  "model": "",
+  "latency_ms": null,
+  "error": "Missing required model API environment variables.",
+  "npu_score_boundary": "LLM readiness is AI workflow evidence only. A real LLM candidate counts in the development audit only after an openai-compatible backend call succeeds and candidate llm_metadata.backend_verified=true.",
+  "status": "missing_env"
+}

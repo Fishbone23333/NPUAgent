@@ -1,0 +1,6 @@
+{
+  "team_name": "rag_agent_repaired_iter",
+  "description": "One-click repair iteration generated from runner metrics and FixerAgent suggestions.",
+  "base_team": "rag_agent",
+  "failed_count": 1
+}

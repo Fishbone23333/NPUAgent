@@ -1,0 +1,20 @@
+{
+  "status": "no_failed_steps",
+  "flow_report": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_cloud_official_flow.json",
+  "flow_status": "planned",
+  "execute": false,
+  "stopped_after": null,
+  "stop_reason": null,
+  "step_count": 13,
+  "executed_step_count": 0,
+  "failed_required_count": 0,
+  "failed_step_count": 0,
+  "skipped_step_count": 0,
+  "first_failed_step": null,
+  "failed_steps": [],
+  "skipped_steps": [],
+  "next_actions": [
+    "No failed step was detected. If this was a real NPU run, build and return `outputs/cloud_return/npu_cloud_evidence_bundle.tar.gz`."
+  ],
+  "npu_score_boundary": "Diagnostics summarize cloud-flow logs only. They do not make local or weak evidence valid for competition metrics."
+}

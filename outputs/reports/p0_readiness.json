@@ -1,0 +1,698 @@
+{
+  "status": "ready",
+  "p0_task_ids": [
+    "t1_fused_silu_and_mul",
+    "t1_gelu",
+    "t1_matmul_basic",
+    "t1_matmul_biasadd",
+    "t1_sigmoid_scale_sum",
+    "t1_softmax"
+  ],
+  "manifest_task_count": 6,
+  "missing_manifest_tasks": [],
+  "team_prefixes": [
+    "rag_agent",
+    "rag_agent_repaired_group"
+  ],
+  "candidate_count": 4,
+  "team_count": 8,
+  "ready_team_count": 8,
+  "ready": true,
+  "teams": [
+    {
+      "team": "rag_agent_cand1",
+      "team_dir": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_cand1",
+      "team_dir_exists": true,
+      "meta_exists": true,
+      "meta": {
+        "team_name": "rag_agent_cand1",
+        "group_name": "rag_agent",
+        "candidate_index": 1,
+        "candidate_count": 4,
+        "description": "Candidate-group submission for Pass@4 evaluation.",
+        "generated_cases": [
+          "t1_fused_silu_and_mul",
+          "t1_gelu",
+          "t1_matmul_basic",
+          "t1_matmul_biasadd",
+          "t1_sigmoid_scale_sum",
+          "t1_softmax",
+          "t2_add_rmsnorm_cast",
+          "t2_add_rmsnorm_quant",
+          "t2_moe_topk_softmax",
+          "t2_rope",
+          "t3_causal_conv1d",
+          "t3_decode_mla",
+          "t3_layernorm_gated"
+        ]
+      },
+      "package": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_cand1.tar.gz",
+      "package_exists": true,
+      "package_sha256": "5d7782ec0c2b256391738f1dbb0af18929d7831abe6bc77e938fb525a9b00e40",
+      "package_complete": true,
+      "package_missing": [],
+      "file_checks": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "relative_path": "t1/fused_silu_and_mul.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 334,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "relative_path": "t1/gelu.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 231,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "relative_path": "t1/matmul_basic.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 203,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "relative_path": "t1/matmul_biasadd.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 216,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "relative_path": "t1/sigmoid_scale_sum.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 284,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "relative_path": "t1/softmax.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 266,
+          "passed": true
+        }
+      ],
+      "ready": true
+    },
+    {
+      "team": "rag_agent_cand2",
+      "team_dir": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_cand2",
+      "team_dir_exists": true,
+      "meta_exists": true,
+      "meta": {
+        "team_name": "rag_agent_cand2",
+        "group_name": "rag_agent",
+        "candidate_index": 2,
+        "candidate_count": 4,
+        "description": "Candidate-group submission for Pass@4 evaluation.",
+        "generated_cases": [
+          "t1_fused_silu_and_mul",
+          "t1_gelu",
+          "t1_matmul_basic",
+          "t1_matmul_biasadd",
+          "t1_sigmoid_scale_sum",
+          "t1_softmax",
+          "t2_add_rmsnorm_cast",
+          "t2_add_rmsnorm_quant",
+          "t2_moe_topk_softmax",
+          "t2_rope",
+          "t3_causal_conv1d",
+          "t3_decode_mla",
+          "t3_layernorm_gated"
+        ]
+      },
+      "package": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_cand2.tar.gz",
+      "package_exists": true,
+      "package_sha256": "90e467ca1d8944142d97c89b588de7eecc93f056d26969da2dc2bf651420cb26",
+      "package_complete": true,
+      "package_missing": [],
+      "file_checks": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "relative_path": "t1/fused_silu_and_mul.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 269,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "relative_path": "t1/gelu.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 266,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "relative_path": "t1/matmul_basic.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 190,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "relative_path": "t1/matmul_biasadd.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 222,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "relative_path": "t1/sigmoid_scale_sum.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 243,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "relative_path": "t1/softmax.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 280,
+          "passed": true
+        }
+      ],
+      "ready": true
+    },
+    {
+      "team": "rag_agent_cand3",
+      "team_dir": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_cand3",
+      "team_dir_exists": true,
+      "meta_exists": true,
+      "meta": {
+        "team_name": "rag_agent_cand3",
+        "group_name": "rag_agent",
+        "candidate_index": 3,
+        "candidate_count": 4,
+        "description": "Candidate-group submission for Pass@4 evaluation.",
+        "generated_cases": [
+          "t1_fused_silu_and_mul",
+          "t1_gelu",
+          "t1_matmul_basic",
+          "t1_matmul_biasadd",
+          "t1_sigmoid_scale_sum",
+          "t1_softmax",
+          "t2_add_rmsnorm_cast",
+          "t2_add_rmsnorm_quant",
+          "t2_moe_topk_softmax",
+          "t2_rope",
+          "t3_causal_conv1d",
+          "t3_decode_mla",
+          "t3_layernorm_gated"
+        ]
+      },
+      "package": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_cand3.tar.gz",
+      "package_exists": true,
+      "package_sha256": "1d6bcdec8b44c09d3436a8e0bb11a427c8017a83e9ae8f2fc4eceee5a5a00b4c",
+      "package_complete": true,
+      "package_missing": [],
+      "file_checks": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "relative_path": "t1/fused_silu_and_mul.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 281,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "relative_path": "t1/gelu.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 266,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "relative_path": "t1/matmul_basic.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 199,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "relative_path": "t1/matmul_biasadd.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 226,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "relative_path": "t1/sigmoid_scale_sum.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 283,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "relative_path": "t1/softmax.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 404,
+          "passed": true
+        }
+      ],
+      "ready": true
+    },
+    {
+      "team": "rag_agent_cand4",
+      "team_dir": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_cand4",
+      "team_dir_exists": true,
+      "meta_exists": true,
+      "meta": {
+        "team_name": "rag_agent_cand4",
+        "group_name": "rag_agent",
+        "candidate_index": 4,
+        "candidate_count": 4,
+        "description": "Candidate-group submission for Pass@4 evaluation.",
+        "generated_cases": [
+          "t1_fused_silu_and_mul",
+          "t1_gelu",
+          "t1_matmul_basic",
+          "t1_matmul_biasadd",
+          "t1_sigmoid_scale_sum",
+          "t1_softmax",
+          "t2_add_rmsnorm_cast",
+          "t2_add_rmsnorm_quant",
+          "t2_moe_topk_softmax",
+          "t2_rope",
+          "t3_causal_conv1d",
+          "t3_decode_mla",
+          "t3_layernorm_gated"
+        ]
+      },
+      "package": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_cand4.tar.gz",
+      "package_exists": true,
+      "package_sha256": "8886611b069b58c5814482e20968fa0ddee65643094f80a581d70b5b4622d990",
+      "package_complete": true,
+      "package_missing": [],
+      "file_checks": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "relative_path": "t1/fused_silu_and_mul.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 471,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "relative_path": "t1/gelu.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 251,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "relative_path": "t1/matmul_basic.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 203,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "relative_path": "t1/matmul_biasadd.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 219,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "relative_path": "t1/sigmoid_scale_sum.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 259,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "relative_path": "t1/softmax.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 259,
+          "passed": true
+        }
+      ],
+      "ready": true
+    },
+    {
+      "team": "rag_agent_repaired_group_cand1",
+      "team_dir": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand1",
+      "team_dir_exists": true,
+      "meta_exists": true,
+      "meta": {
+        "team_name": "rag_agent_repaired_group_cand1",
+        "group_name": "rag_agent_repaired_group",
+        "candidate_index": 1,
+        "base_team": "rag_agent_cand1",
+        "description": "Candidate-group repair generated from failure-case library.",
+        "failure_case_count": 1,
+        "repair_files": [
+          "outputs\\submissions\\rag_agent_repaired_group_cand1\\t1\\softmax.py"
+        ]
+      },
+      "package": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand1.tar.gz",
+      "package_exists": true,
+      "package_sha256": "b09bb785f8005d90a3ceabd7e59f0b70d57cd53b87f1bf56744f3e8f396646b3",
+      "package_complete": true,
+      "package_missing": [],
+      "file_checks": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "relative_path": "t1/fused_silu_and_mul.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 334,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "relative_path": "t1/gelu.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 231,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "relative_path": "t1/matmul_basic.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 203,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "relative_path": "t1/matmul_biasadd.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 216,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "relative_path": "t1/sigmoid_scale_sum.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 284,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "relative_path": "t1/softmax.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 453,
+          "passed": true
+        }
+      ],
+      "ready": true
+    },
+    {
+      "team": "rag_agent_repaired_group_cand2",
+      "team_dir": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand2",
+      "team_dir_exists": true,
+      "meta_exists": true,
+      "meta": {
+        "team_name": "rag_agent_repaired_group_cand2",
+        "group_name": "rag_agent_repaired_group",
+        "candidate_index": 2,
+        "base_team": "rag_agent_cand2",
+        "description": "Candidate-group repair generated from failure-case library.",
+        "failure_case_count": 0,
+        "repair_files": []
+      },
+      "package": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand2.tar.gz",
+      "package_exists": true,
+      "package_sha256": "b4eacdd9fd7debf0b8e2997e1b5a6f7291d693be5d6ad739d3f5345454298a0d",
+      "package_complete": true,
+      "package_missing": [],
+      "file_checks": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "relative_path": "t1/fused_silu_and_mul.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 269,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "relative_path": "t1/gelu.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 266,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "relative_path": "t1/matmul_basic.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 190,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "relative_path": "t1/matmul_biasadd.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 222,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "relative_path": "t1/sigmoid_scale_sum.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 243,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "relative_path": "t1/softmax.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 280,
+          "passed": true
+        }
+      ],
+      "ready": true
+    },
+    {
+      "team": "rag_agent_repaired_group_cand3",
+      "team_dir": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand3",
+      "team_dir_exists": true,
+      "meta_exists": true,
+      "meta": {
+        "team_name": "rag_agent_repaired_group_cand3",
+        "group_name": "rag_agent_repaired_group",
+        "candidate_index": 3,
+        "base_team": "rag_agent_cand3",
+        "description": "Candidate-group repair generated from failure-case library.",
+        "failure_case_count": 1,
+        "repair_files": [
+          "outputs\\submissions\\rag_agent_repaired_group_cand3\\t1\\softmax.py"
+        ]
+      },
+      "package": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand3.tar.gz",
+      "package_exists": true,
+      "package_sha256": "79d24322ea6e121b7da8ed1b37f932d6a4c8e4c4b501a693e7cb4951bf74ed7d",
+      "package_complete": true,
+      "package_missing": [],
+      "file_checks": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "relative_path": "t1/fused_silu_and_mul.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 281,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "relative_path": "t1/gelu.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 266,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "relative_path": "t1/matmul_basic.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 199,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "relative_path": "t1/matmul_biasadd.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 226,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "relative_path": "t1/sigmoid_scale_sum.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 283,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "relative_path": "t1/softmax.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 453,
+          "passed": true
+        }
+      ],
+      "ready": true
+    },
+    {
+      "team": "rag_agent_repaired_group_cand4",
+      "team_dir": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand4",
+      "team_dir_exists": true,
+      "meta_exists": true,
+      "meta": {
+        "team_name": "rag_agent_repaired_group_cand4",
+        "group_name": "rag_agent_repaired_group",
+        "candidate_index": 4,
+        "base_team": "rag_agent_cand4",
+        "description": "Candidate-group repair generated from failure-case library.",
+        "failure_case_count": 1,
+        "repair_files": [
+          "outputs\\submissions\\rag_agent_repaired_group_cand4\\t1\\softmax.py"
+        ]
+      },
+      "package": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rag_agent_repaired_group_cand4.tar.gz",
+      "package_exists": true,
+      "package_sha256": "365458f57999aa9ae263ae4e331fc95c8efbced8563ac8c5869b811e1b39fc39",
+      "package_complete": true,
+      "package_missing": [],
+      "file_checks": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "relative_path": "t1/fused_silu_and_mul.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 471,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "relative_path": "t1/gelu.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 251,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "relative_path": "t1/matmul_basic.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 203,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "relative_path": "t1/matmul_biasadd.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 219,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "relative_path": "t1/sigmoid_scale_sum.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 259,
+          "passed": true
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "relative_path": "t1/softmax.py",
+          "exists": true,
+          "has_model_new": true,
+          "has_forward": true,
+          "size_bytes": 453,
+          "passed": true
+        }
+      ],
+      "ready": true
+    }
+  ],
+  "evidence_boundary": "P0 readiness proves local submission/package completeness only. It is not real NPU correctness or performance evidence."
+}

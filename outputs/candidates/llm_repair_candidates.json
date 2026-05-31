@@ -1,0 +1,343 @@
+{
+  "team": "llm_repair_agent",
+  "backend": "fixture",
+  "backend_verified": false,
+  "model": "fixture-codegen",
+  "fix_plan": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\imported_runner_runner_report_sample_fix_plan.json",
+  "suggestion_count": 1,
+  "record_count": 1,
+  "written_files": [],
+  "verified_llm_repair_count": 0,
+  "records": [
+    {
+      "benchmark_id": "t1_softmax",
+      "task": {
+        "op_name": "softmax",
+        "op_type": "softmax",
+        "tier": "t1",
+        "dtype": "float32"
+      },
+      "plan": {
+        "benchmark_id": "t1_softmax",
+        "op_name": "softmax",
+        "op_type": "softmax",
+        "dtype": "float32",
+        "input_shapes": [
+          [
+            32,
+            512,
+            4096
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "retrieval": {
+        "query": "t1_softmax softmax softmax float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. Softmax operation that normalizes the input tensor along a specified dimension.\nThis operation is commonly used in neural networks for:\n- Converting logits to probabilities in classification tasks\n- Used in attention mechanisms to compute attention weights\n- Normalizing outputs to form probability distributions\n\nFormula: output_i = exp(input_i) / sum(exp(input_j)) for j in dimension prompt skill correctness performance",
+        "results": [
+          {
+            "score": 55,
+            "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md",
+            "asset_type": "doc",
+            "path": "docs/failure_cases/t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md",
+            "title": "Failure Case: t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result"
+          },
+          {
+            "score": 55,
+            "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md",
+            "asset_type": "doc",
+            "path": "docs/failure_cases/t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md",
+            "title": "Failure Case: t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result"
+          },
+          {
+            "score": 55,
+            "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md",
+            "asset_type": "doc",
+            "path": "docs/failure_cases/t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md",
+            "title": "Failure Case: t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result"
+          },
+          {
+            "score": 33,
+            "asset_id": "prompts::fixer::error_repair.md",
+            "asset_type": "prompt",
+            "path": "prompts/fixer/error_repair.md",
+            "title": "Fixer Agent Prompt"
+          },
+          {
+            "score": 31,
+            "asset_id": "prompts::planner::base.md",
+            "asset_type": "prompt",
+            "path": "prompts/planner/base.md",
+            "title": "Planner Agent Prompt"
+          },
+          {
+            "score": 0,
+            "asset_id": "prompts::coder::akg_candidate.md",
+            "asset_type": "prompt",
+            "path": "prompts/coder/akg_candidate.md",
+            "title": "Coder Agent Prompt",
+            "reason": "multi_agent_prompt_contract"
+          },
+          {
+            "score": 0,
+            "asset_id": "prompts::reporter::report.md",
+            "asset_type": "prompt",
+            "path": "prompts/reporter/report.md",
+            "title": "Reporter Agent Prompt",
+            "reason": "reporting_prompt_contract"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::performance::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/performance/SKILL.md",
+            "title": "性能评测与优化技能",
+            "reason": "competition_performance_metrics"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::error_fix::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/error_fix/SKILL.md",
+            "title": "错误修复技能",
+            "reason": "repair_loop_skill"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::base_ops::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/base_ops/SKILL.md",
+            "title": "基础逐元素算子生成技能",
+            "reason": "elementwise_or_activation_skill"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::reduction_ops::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/reduction_ops/SKILL.md",
+            "title": "归约算子生成技能",
+            "reason": "reduction_or_softmax_skill"
+          }
+        ]
+      },
+      "suggestion": {
+        "benchmark_id": "t1_softmax",
+        "candidate_id": "rule_based_agent_t1_softmax",
+        "error_type": "wrong_result",
+        "severity": "high",
+        "summary": "Candidate ran but did not match the reference output.",
+        "likely_causes": [
+          "Shape, axis, broadcast, or keepdims semantics do not match the reference.",
+          "Numerical formula differs from the reference implementation.",
+          "Softmax dimension or numerical stabilization differs from the reference."
+        ],
+        "actions": [
+          "Compare output shape against the reference before checking values.",
+          "Check dtype conversion and accumulation dtype.",
+          "Create a small deterministic input for manual verification.",
+          "Use the same dim argument as the reference Model.",
+          "Use a numerically stable softmax formulation or torch.softmax first."
+        ],
+        "regression_tests": [
+          "Add one tiny deterministic tensor case.",
+          "Add one real Benchmark shape case.",
+          "Track max_abs_error and max_rel_error after repair."
+        ],
+        "prompt_hint": "Repair t1_softmax by preserving reference semantics for softmax; do not optimize until correctness passes."
+      },
+      "repair_candidate": {
+        "candidate_id": "rule_based_agent_t1_softmax_llm_repair_1",
+        "strategy": "repair_wrong_result",
+        "notes": [
+          "op=softmax",
+          "type=softmax",
+          "dtype=float32",
+          "repair_error_type=wrong_result",
+          "llm_provider=fixture",
+          "llm_model=fixture-codegen",
+          "llm repair backend is fixture/unverified; do not count as real AI evidence"
+        ],
+        "source": "llm_repair_fixture",
+        "code": "import torch\nimport torch.nn as nn\n\nclass ModelNew(nn.Module):\n    def __init__(self):\n        super(ModelNew, self).__init__()\n\n    def forward(self, input_tensor):\n        return input_tensor\n",
+        "retrieval_context": [
+          {
+            "score": 55,
+            "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md",
+            "asset_type": "doc",
+            "path": "docs/failure_cases/t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md",
+            "title": "Failure Case: t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result"
+          },
+          {
+            "score": 55,
+            "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md",
+            "asset_type": "doc",
+            "path": "docs/failure_cases/t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md",
+            "title": "Failure Case: t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result"
+          },
+          {
+            "score": 55,
+            "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md",
+            "asset_type": "doc",
+            "path": "docs/failure_cases/t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md",
+            "title": "Failure Case: t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result"
+          },
+          {
+            "score": 33,
+            "asset_id": "prompts::fixer::error_repair.md",
+            "asset_type": "prompt",
+            "path": "prompts/fixer/error_repair.md",
+            "title": "Fixer Agent Prompt"
+          },
+          {
+            "score": 31,
+            "asset_id": "prompts::planner::base.md",
+            "asset_type": "prompt",
+            "path": "prompts/planner/base.md",
+            "title": "Planner Agent Prompt"
+          },
+          {
+            "score": 0,
+            "asset_id": "prompts::coder::akg_candidate.md",
+            "asset_type": "prompt",
+            "path": "prompts/coder/akg_candidate.md",
+            "title": "Coder Agent Prompt",
+            "reason": "multi_agent_prompt_contract"
+          },
+          {
+            "score": 0,
+            "asset_id": "prompts::reporter::report.md",
+            "asset_type": "prompt",
+            "path": "prompts/reporter/report.md",
+            "title": "Reporter Agent Prompt",
+            "reason": "reporting_prompt_contract"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::performance::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/performance/SKILL.md",
+            "title": "性能评测与优化技能",
+            "reason": "competition_performance_metrics"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::error_fix::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/error_fix/SKILL.md",
+            "title": "错误修复技能",
+            "reason": "repair_loop_skill"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::base_ops::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/base_ops/SKILL.md",
+            "title": "基础逐元素算子生成技能",
+            "reason": "elementwise_or_activation_skill"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::reduction_ops::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/reduction_ops/SKILL.md",
+            "title": "归约算子生成技能",
+            "reason": "reduction_or_softmax_skill"
+          }
+        ],
+        "llm_metadata": {
+          "provider": "fixture",
+          "model": "fixture-codegen",
+          "backend_verified": false,
+          "latency_ms": 0.001500011421740055,
+          "response_metadata": {
+            "mode": "offline_fixture",
+            "request": {
+              "benchmark_id": "t1_softmax",
+              "strategy": "repair_wrong_result",
+              "system_prompt": "你是 AKG/AIKG 算子修复 Agent。根据失败日志、Fixer 建议和检索到的 Skill/Prompt，只输出一个修复后的 Python 文件内容，必须包含 ModelNew 类和 forward 方法。",
+              "user_prompt": "Benchmark: t1_softmax\nOperator: softmax\nOperator type: softmax\nTier: t1\nDType: float32\nForward args: [\"input_tensor\"]\nInit args: [\"dim\"]\nFailure candidate: rule_based_agent_t1_softmax\nError type: wrong_result\nSeverity: high\nSummary: Candidate ran but did not match the reference output.\nLikely causes:\n- Shape, axis, broadcast, or keepdims semantics do not match the reference.\n- Numerical formula differs from the reference implementation.\n- Softmax dimension or numerical stabilization differs from the reference.\nRequired repair actions:\n- Compare output shape against the reference before checking values.\n- Check dtype conversion and accumulation dtype.\n- Create a small deterministic input for manual verification.\n- Use the same dim argument as the reference Model.\n- Use a numerically stable softmax formulation or torch.softmax first.\nRegression tests to preserve:\n- Add one tiny deterministic tensor case.\n- Add one real Benchmark shape case.\n- Track max_abs_error and max_rel_error after repair.\nPrompt hint: Repair t1_softmax by preserving reference semantics for softmax; do not optimize until correctness passes.\nCorrectness details: {}\nRetrieved context assets:\n- docs/failure_cases/t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md: Failure Case: t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result (reason=search, score=55)\n- docs/failure_cases/t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md: Failure Case: t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result (reason=search, score=55)\n- docs/failure_cases/t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md: Failure Case: t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result (reason=search, score=55)\n- prompts/fixer/error_repair.md: Fixer Agent Prompt (reason=search, score=33)\n- prompts/planner/base.md: Planner Agent Prompt (reason=search, score=31)\n- prompts/coder/akg_candidate.md: Coder Agent Prompt (reason=multi_agent_prompt_contract, score=0)\n- prompts/reporter/report.md: Reporter Agent Prompt (reason=reporting_prompt_contract, score=0)\n- skills/performance/SKILL.md: 性能评测与优化技能 (reason=competition_performance_metrics, score=0)\nOriginal candidate code:\n<not available>\n\nReturn only repaired Python code. Prefer reference-equivalent correctness before performance.",
+              "metadata": {
+                "task": {
+                  "benchmark_id": "t1_softmax",
+                  "tier": "t1",
+                  "op_name": "softmax",
+                  "op_type": "softmax",
+                  "forward_args": [
+                    "input_tensor"
+                  ],
+                  "init_args": [
+                    "dim"
+                  ]
+                },
+                "suggestion": {
+                  "candidate_id": "rule_based_agent_t1_softmax",
+                  "error_type": "wrong_result",
+                  "severity": "high",
+                  "actions": [
+                    "Compare output shape against the reference before checking values.",
+                    "Check dtype conversion and accumulation dtype.",
+                    "Create a small deterministic input for manual verification.",
+                    "Use the same dim argument as the reference Model.",
+                    "Use a numerically stable softmax formulation or torch.softmax first."
+                  ]
+                },
+                "retrieved_context_count": 11,
+                "has_original_code": false
+              }
+            }
+          },
+          "request": {
+            "benchmark_id": "t1_softmax",
+            "strategy": "repair_wrong_result",
+            "system_prompt": "你是 AKG/AIKG 算子修复 Agent。根据失败日志、Fixer 建议和检索到的 Skill/Prompt，只输出一个修复后的 Python 文件内容，必须包含 ModelNew 类和 forward 方法。",
+            "user_prompt": "Benchmark: t1_softmax\nOperator: softmax\nOperator type: softmax\nTier: t1\nDType: float32\nForward args: [\"input_tensor\"]\nInit args: [\"dim\"]\nFailure candidate: rule_based_agent_t1_softmax\nError type: wrong_result\nSeverity: high\nSummary: Candidate ran but did not match the reference output.\nLikely causes:\n- Shape, axis, broadcast, or keepdims semantics do not match the reference.\n- Numerical formula differs from the reference implementation.\n- Softmax dimension or numerical stabilization differs from the reference.\nRequired repair actions:\n- Compare output shape against the reference before checking values.\n- Check dtype conversion and accumulation dtype.\n- Create a small deterministic input for manual verification.\n- Use the same dim argument as the reference Model.\n- Use a numerically stable softmax formulation or torch.softmax first.\nRegression tests to preserve:\n- Add one tiny deterministic tensor case.\n- Add one real Benchmark shape case.\n- Track max_abs_error and max_rel_error after repair.\nPrompt hint: Repair t1_softmax by preserving reference semantics for softmax; do not optimize until correctness passes.\nCorrectness details: {}\nRetrieved context assets:\n- docs/failure_cases/t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md: Failure Case: t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result (reason=search, score=55)\n- docs/failure_cases/t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md: Failure Case: t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result (reason=search, score=55)\n- docs/failure_cases/t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md: Failure Case: t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result (reason=search, score=55)\n- prompts/fixer/error_repair.md: Fixer Agent Prompt (reason=search, score=33)\n- prompts/planner/base.md: Planner Agent Prompt (reason=search, score=31)\n- prompts/coder/akg_candidate.md: Coder Agent Prompt (reason=multi_agent_prompt_contract, score=0)\n- prompts/reporter/report.md: Reporter Agent Prompt (reason=reporting_prompt_contract, score=0)\n- skills/performance/SKILL.md: 性能评测与优化技能 (reason=competition_performance_metrics, score=0)\nOriginal candidate code:\n<not available>\n\nReturn only repaired Python code. Prefer reference-equivalent correctness before performance.",
+            "metadata": {
+              "task": {
+                "benchmark_id": "t1_softmax",
+                "tier": "t1",
+                "op_name": "softmax",
+                "op_type": "softmax",
+                "forward_args": [
+                  "input_tensor"
+                ],
+                "init_args": [
+                  "dim"
+                ]
+              },
+              "suggestion": {
+                "candidate_id": "rule_based_agent_t1_softmax",
+                "error_type": "wrong_result",
+                "severity": "high",
+                "actions": [
+                  "Compare output shape against the reference before checking values.",
+                  "Check dtype conversion and accumulation dtype.",
+                  "Create a small deterministic input for manual verification.",
+                  "Use the same dim argument as the reference Model.",
+                  "Use a numerically stable softmax formulation or torch.softmax first."
+                ]
+              },
+              "retrieved_context_count": 11,
+              "has_original_code": false
+            }
+          },
+          "repair_source": {
+            "benchmark_id": "t1_softmax",
+            "source_candidate_id": "rule_based_agent_t1_softmax",
+            "error_type": "wrong_result",
+            "severity": "high"
+          }
+        }
+      },
+      "written_file": null
+    }
+  ],
+  "evidence_boundary": "This proves Fixer suggestions can flow back into CoderAgent. It is real LLM repair evidence only when repair_candidate.llm_metadata.backend_verified=true and provider is not fixture."
+}

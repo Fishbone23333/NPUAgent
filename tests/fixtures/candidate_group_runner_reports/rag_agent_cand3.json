@@ -1,0 +1,46 @@
+{
+  "team_name": "rag_agent_cand3",
+  "device": "cpu",
+  "timestamp": "2026-05-31T10:30:00",
+  "bench_config": {
+    "rtol": 0.01,
+    "atol": 0.01,
+    "warmup_runs": 1,
+    "iterations": 1,
+    "num_trials": 1
+  },
+  "cases": [
+    {
+      "case": "t1/gelu",
+      "tier": "t1",
+      "status": "pass",
+      "correctness": true,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "baseline_ms": 1.0,
+      "solution_ms": 0.95,
+      "speedup": 1.0526,
+      "score": 60.53,
+      "weighted_score": 60.53,
+      "error": null
+    },
+    {
+      "case": "t1/softmax",
+      "tier": "t1",
+      "status": "fail",
+      "correctness": false,
+      "max_abs_diff": 0.2,
+      "max_rel_diff": 0.3,
+      "score": 0.0,
+      "weighted_score": 0.0,
+      "error": "numeric mismatch"
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "total_weighted_score": 60.53,
+    "avg_speedup": 1.0526
+  }
+}

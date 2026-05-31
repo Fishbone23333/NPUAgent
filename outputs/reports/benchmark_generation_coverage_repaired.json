@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "team_prefix": "rag_agent_repaired_group",
+  "candidate_count": 4,
+  "manifest_task_count": 13,
+  "template_covered_count": 13,
+  "template_coverage_rate": 1.0,
+  "missing_template_cases": [],
+  "extra_template_cases": [],
+  "strategy_counts": {
+    "t1_fused_silu_and_mul": 4,
+    "t1_gelu": 4,
+    "t1_matmul_basic": 4,
+    "t1_matmul_biasadd": 4,
+    "t1_sigmoid_scale_sum": 4,
+    "t1_softmax": 4,
+    "t2_add_rmsnorm_cast": 4,
+    "t2_add_rmsnorm_quant": 4,
+    "t2_moe_topk_softmax": 4,
+    "t2_rope": 4,
+    "t3_causal_conv1d": 4,
+    "t3_decode_mla": 4,
+    "t3_layernorm_gated": 4
+  },
+  "strategy_ready": true,
+  "candidate_group_selected_count": 13,
+  "candidate_group_selected_source": "teams.generated_cases",
+  "missing_metadata_cases": [],
+  "teams_ready": true,
+  "coverage_ready": true,
+  "teams": [
+    {
+      "team": "rag_agent_repaired_group_cand1",
+      "candidate_index": 1,
+      "exists": true,
+      "case_file_count": 13,
+      "generated_case_count": 13,
+      "missing_manifest_cases": [],
+      "extra_cases": [],
+      "validation_status": "pass",
+      "package_exists": true
+    },
+    {
+      "team": "rag_agent_repaired_group_cand2",
+      "candidate_index": 2,
+      "exists": true,
+      "case_file_count": 13,
+      "generated_case_count": 13,
+      "missing_manifest_cases": [],
+      "extra_cases": [],
+      "validation_status": "pass",
+      "package_exists": true
+    },
+    {
+      "team": "rag_agent_repaired_group_cand3",
+      "candidate_index": 3,
+      "exists": true,
+      "case_file_count": 13,
+      "generated_case_count": 13,
+      "missing_manifest_cases": [],
+      "extra_cases": [],
+      "validation_status": "pass",
+      "package_exists": true
+    },
+    {
+      "team": "rag_agent_repaired_group_cand4",
+      "candidate_index": 4,
+      "exists": true,
+      "case_file_count": 13,
+      "generated_case_count": 13,
+      "missing_manifest_cases": [],
+      "extra_cases": [],
+      "validation_status": "pass",
+      "package_exists": true
+    }
+  ],
+  "evidence_boundary": "This coverage report proves static generation/package coverage only. It does not prove real NPU correctness or performance until official runner evidence is accepted."
+}

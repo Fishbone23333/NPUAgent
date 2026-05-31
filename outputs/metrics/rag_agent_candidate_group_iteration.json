@@ -1,0 +1,257 @@
+{
+  "status": "complete",
+  "team_prefix": "rag_agent",
+  "candidate_count": 4,
+  "team_results": [
+    {
+      "team": "rag_agent_cand1",
+      "status": "complete",
+      "environment": {
+        "timestamp": "2026-05-31T10:20:31.565511",
+        "python": {
+          "version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+          "executable": "D:\\anaconda\\python.exe"
+        },
+        "platform": {
+          "system": "Windows",
+          "release": "11",
+          "machine": "AMD64",
+          "platform": "Windows-11-10.0.26200-SP0"
+        },
+        "modules": {
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'torch'",
+            "has_npu_attr": false,
+            "npu_available": false,
+            "npu_device_count": null,
+            "npu_device_name": null
+          },
+          "torch_npu": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'torch_npu'"
+          },
+          "mindspore": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'mindspore'"
+          },
+          "akg": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'akg'"
+          }
+        },
+        "npu": {
+          "torch_has_npu_attr": false,
+          "torch_npu_available": false,
+          "device_count": null,
+          "device_name": null
+        },
+        "ready_for_official_runner": false
+      },
+      "runner": {
+        "status": "skipped_by_flag"
+      },
+      "runner_json": "tests\\fixtures\\candidate_group_runner_reports\\rag_agent_cand1.json",
+      "metrics_output": "D:\\pyproject\\NPUAgent\\outputs\\metrics\\npu_rag_agent_cand1.json",
+      "runner_report_output": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_rag_agent_cand1.md",
+      "fix_plan_output": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\npu_rag_agent_cand1_fix_plan.json",
+      "fix_report_output": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\npu_rag_agent_cand1_fix_plan.md",
+      "project_status_json": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.json",
+      "project_status_report": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.md",
+      "npu_verified": false
+    },
+    {
+      "team": "rag_agent_cand2",
+      "status": "complete",
+      "environment": {
+        "timestamp": "2026-05-31T10:20:31.618683",
+        "python": {
+          "version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+          "executable": "D:\\anaconda\\python.exe"
+        },
+        "platform": {
+          "system": "Windows",
+          "release": "11",
+          "machine": "AMD64",
+          "platform": "Windows-11-10.0.26200-SP0"
+        },
+        "modules": {
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'torch'",
+            "has_npu_attr": false,
+            "npu_available": false,
+            "npu_device_count": null,
+            "npu_device_name": null
+          },
+          "torch_npu": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'torch_npu'"
+          },
+          "mindspore": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'mindspore'"
+          },
+          "akg": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'akg'"
+          }
+        },
+        "npu": {
+          "torch_has_npu_attr": false,
+          "torch_npu_available": false,
+          "device_count": null,
+          "device_name": null
+        },
+        "ready_for_official_runner": false
+      },
+      "runner": {
+        "status": "skipped_by_flag"
+      },
+      "runner_json": "tests\\fixtures\\candidate_group_runner_reports\\rag_agent_cand2.json",
+      "metrics_output": "D:\\pyproject\\NPUAgent\\outputs\\metrics\\npu_rag_agent_cand2.json",
+      "runner_report_output": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_rag_agent_cand2.md",
+      "fix_plan_output": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\npu_rag_agent_cand2_fix_plan.json",
+      "fix_report_output": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\npu_rag_agent_cand2_fix_plan.md",
+      "project_status_json": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.json",
+      "project_status_report": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.md",
+      "npu_verified": false
+    },
+    {
+      "team": "rag_agent_cand3",
+      "status": "complete",
+      "environment": {
+        "timestamp": "2026-05-31T10:20:31.626268",
+        "python": {
+          "version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+          "executable": "D:\\anaconda\\python.exe"
+        },
+        "platform": {
+          "system": "Windows",
+          "release": "11",
+          "machine": "AMD64",
+          "platform": "Windows-11-10.0.26200-SP0"
+        },
+        "modules": {
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'torch'",
+            "has_npu_attr": false,
+            "npu_available": false,
+            "npu_device_count": null,
+            "npu_device_name": null
+          },
+          "torch_npu": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'torch_npu'"
+          },
+          "mindspore": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'mindspore'"
+          },
+          "akg": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'akg'"
+          }
+        },
+        "npu": {
+          "torch_has_npu_attr": false,
+          "torch_npu_available": false,
+          "device_count": null,
+          "device_name": null
+        },
+        "ready_for_official_runner": false
+      },
+      "runner": {
+        "status": "skipped_by_flag"
+      },
+      "runner_json": "tests\\fixtures\\candidate_group_runner_reports\\rag_agent_cand3.json",
+      "metrics_output": "D:\\pyproject\\NPUAgent\\outputs\\metrics\\npu_rag_agent_cand3.json",
+      "runner_report_output": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_rag_agent_cand3.md",
+      "fix_plan_output": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\npu_rag_agent_cand3_fix_plan.json",
+      "fix_report_output": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\npu_rag_agent_cand3_fix_plan.md",
+      "project_status_json": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.json",
+      "project_status_report": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.md",
+      "npu_verified": false
+    },
+    {
+      "team": "rag_agent_cand4",
+      "status": "complete",
+      "environment": {
+        "timestamp": "2026-05-31T10:20:31.635438",
+        "python": {
+          "version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+          "executable": "D:\\anaconda\\python.exe"
+        },
+        "platform": {
+          "system": "Windows",
+          "release": "11",
+          "machine": "AMD64",
+          "platform": "Windows-11-10.0.26200-SP0"
+        },
+        "modules": {
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'torch'",
+            "has_npu_attr": false,
+            "npu_available": false,
+            "npu_device_count": null,
+            "npu_device_name": null
+          },
+          "torch_npu": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'torch_npu'"
+          },
+          "mindspore": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'mindspore'"
+          },
+          "akg": {
+            "available": false,
+            "version": null,
+            "error": "ModuleNotFoundError: No module named 'akg'"
+          }
+        },
+        "npu": {
+          "torch_has_npu_attr": false,
+          "torch_npu_available": false,
+          "device_count": null,
+          "device_name": null
+        },
+        "ready_for_official_runner": false
+      },
+      "runner": {
+        "status": "skipped_by_flag"
+      },
+      "runner_json": "tests\\fixtures\\candidate_group_runner_reports\\rag_agent_cand4.json",
+      "metrics_output": "D:\\pyproject\\NPUAgent\\outputs\\metrics\\npu_rag_agent_cand4.json",
+      "runner_report_output": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_rag_agent_cand4.md",
+      "fix_plan_output": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\npu_rag_agent_cand4_fix_plan.json",
+      "fix_report_output": "D:\\pyproject\\NPUAgent\\outputs\\fixes\\npu_rag_agent_cand4_fix_plan.md",
+      "project_status_json": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.json",
+      "project_status_report": "D:\\pyproject\\NPUAgent\\outputs\\reports\\project_status_report.md",
+      "npu_verified": false
+    }
+  ],
+  "summary_runner_dir": "tests\\fixtures\\candidate_group_runner_reports",
+  "group_metrics_output": "D:\\pyproject\\NPUAgent\\outputs\\metrics\\rag_agent_candidate_group_summary.json",
+  "group_report_output": "D:\\pyproject\\NPUAgent\\outputs\\reports\\rag_agent_candidate_group_summary.md",
+  "task_pass_at_4": 1.0,
+  "task_fast_1_0": 0.5,
+  "missing_teams": []
+}

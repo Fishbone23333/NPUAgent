@@ -1,0 +1,1891 @@
+{
+  "mode": "dry_run",
+  "manifest_status": "real_benchmark_synced_static_scan",
+  "task_count": 13,
+  "candidate_count": 52,
+  "task_results": [
+    {
+      "benchmark_id": "t1_fused_silu_and_mul",
+      "op_name": "fused_silu_and_mul",
+      "op_type": "activation",
+      "tier": "t1",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t1_fused_silu_and_mul",
+        "op_name": "fused_silu_and_mul",
+        "op_type": "activation",
+        "dtype": "float32",
+        "input_shapes": [
+          [
+            4096,
+            8192
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t1_fused_silu_and_mul_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=fused_silu_and_mul",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_fused_silu_and_mul_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=fused_silu_and_mul",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_fused_silu_and_mul_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=fused_silu_and_mul",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_fused_silu_and_mul_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=fused_silu_and_mul",
+            "type=activation",
+            "dtype=float32"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "candidate_id": "t1_fused_silu_and_mul_cand_1",
+          "tier": "t1",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.15,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "candidate_id": "t1_fused_silu_and_mul_cand_2",
+          "tier": "t1",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.0999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 54.54545454545455,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "candidate_id": "t1_fused_silu_and_mul_cand_3",
+          "tier": "t1",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.0499999999999998,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_fused_silu_and_mul",
+          "candidate_id": "t1_fused_silu_and_mul_cand_4",
+          "tier": "t1",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 0.9999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 60.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.0499999999999998
+      }
+    },
+    {
+      "benchmark_id": "t1_gelu",
+      "op_name": "gelu",
+      "op_type": "activation",
+      "tier": "t1",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t1_gelu",
+        "op_name": "gelu",
+        "op_type": "activation",
+        "dtype": "float32",
+        "input_shapes": [
+          [
+            32,
+            512,
+            1024
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t1_gelu_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=gelu",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_gelu_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=gelu",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_gelu_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=gelu",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_gelu_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=gelu",
+            "type=activation",
+            "dtype=float32"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t1_gelu",
+          "candidate_id": "t1_gelu_cand_1",
+          "tier": "t1",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.15,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "candidate_id": "t1_gelu_cand_2",
+          "tier": "t1",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.0999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 54.54545454545455,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "candidate_id": "t1_gelu_cand_3",
+          "tier": "t1",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.0499999999999998,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_gelu",
+          "candidate_id": "t1_gelu_cand_4",
+          "tier": "t1",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 0.9999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 60.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.0499999999999998
+      }
+    },
+    {
+      "benchmark_id": "t1_matmul_basic",
+      "op_name": "matmul_basic",
+      "op_type": "matmul",
+      "tier": "t1",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t1_matmul_basic",
+        "op_name": "matmul_basic",
+        "op_type": "matmul",
+        "dtype": "bfloat16",
+        "input_shapes": [
+          [
+            32,
+            8192
+          ],
+          [
+            8192,
+            8192
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t1_matmul_basic_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=matmul_basic",
+            "type=matmul",
+            "dtype=bfloat16"
+          ]
+        },
+        {
+          "candidate_id": "t1_matmul_basic_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=matmul_basic",
+            "type=matmul",
+            "dtype=bfloat16"
+          ]
+        },
+        {
+          "candidate_id": "t1_matmul_basic_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=matmul_basic",
+            "type=matmul",
+            "dtype=bfloat16"
+          ]
+        },
+        {
+          "candidate_id": "t1_matmul_basic_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=matmul_basic",
+            "type=matmul",
+            "dtype=bfloat16"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "candidate_id": "t1_matmul_basic_cand_1",
+          "tier": "t1",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.15,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "candidate_id": "t1_matmul_basic_cand_2",
+          "tier": "t1",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.0999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 54.54545454545455,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "candidate_id": "t1_matmul_basic_cand_3",
+          "tier": "t1",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.0499999999999998,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_matmul_basic",
+          "candidate_id": "t1_matmul_basic_cand_4",
+          "tier": "t1",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 0.9999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 60.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.0499999999999998
+      }
+    },
+    {
+      "benchmark_id": "t1_matmul_biasadd",
+      "op_name": "matmul_biasadd",
+      "op_type": "matmul",
+      "tier": "t1",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t1_matmul_biasadd",
+        "op_name": "matmul_biasadd",
+        "op_type": "matmul",
+        "dtype": "float16",
+        "input_shapes": [
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1,
+            4096
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t1_matmul_biasadd_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=matmul_biasadd",
+            "type=matmul",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t1_matmul_biasadd_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=matmul_biasadd",
+            "type=matmul",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t1_matmul_biasadd_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=matmul_biasadd",
+            "type=matmul",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t1_matmul_biasadd_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=matmul_biasadd",
+            "type=matmul",
+            "dtype=float16"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "candidate_id": "t1_matmul_biasadd_cand_1",
+          "tier": "t1",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.15,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "candidate_id": "t1_matmul_biasadd_cand_2",
+          "tier": "t1",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.0999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 54.54545454545455,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "candidate_id": "t1_matmul_biasadd_cand_3",
+          "tier": "t1",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.0499999999999998,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_matmul_biasadd",
+          "candidate_id": "t1_matmul_biasadd_cand_4",
+          "tier": "t1",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 0.9999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 60.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.0499999999999998
+      }
+    },
+    {
+      "benchmark_id": "t1_sigmoid_scale_sum",
+      "op_name": "sigmoid_scale_sum",
+      "op_type": "activation",
+      "tier": "t1",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t1_sigmoid_scale_sum",
+        "op_name": "sigmoid_scale_sum",
+        "op_type": "activation",
+        "dtype": "float32",
+        "input_shapes": [
+          [
+            1000,
+            8192
+          ],
+          [
+            8192
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t1_sigmoid_scale_sum_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=sigmoid_scale_sum",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_sigmoid_scale_sum_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=sigmoid_scale_sum",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_sigmoid_scale_sum_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=sigmoid_scale_sum",
+            "type=activation",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_sigmoid_scale_sum_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=sigmoid_scale_sum",
+            "type=activation",
+            "dtype=float32"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "candidate_id": "t1_sigmoid_scale_sum_cand_1",
+          "tier": "t1",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.15,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "candidate_id": "t1_sigmoid_scale_sum_cand_2",
+          "tier": "t1",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.0999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 54.54545454545455,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "candidate_id": "t1_sigmoid_scale_sum_cand_3",
+          "tier": "t1",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.0499999999999998,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_sigmoid_scale_sum",
+          "candidate_id": "t1_sigmoid_scale_sum_cand_4",
+          "tier": "t1",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 0.9999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 60.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.0499999999999998
+      }
+    },
+    {
+      "benchmark_id": "t1_softmax",
+      "op_name": "softmax",
+      "op_type": "softmax",
+      "tier": "t1",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t1_softmax",
+        "op_name": "softmax",
+        "op_type": "softmax",
+        "dtype": "float32",
+        "input_shapes": [
+          [
+            32,
+            512,
+            4096
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t1_softmax_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=softmax",
+            "type=softmax",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_softmax_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=softmax",
+            "type=softmax",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_softmax_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=softmax",
+            "type=softmax",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t1_softmax_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=softmax",
+            "type=softmax",
+            "dtype=float32"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t1_softmax",
+          "candidate_id": "t1_softmax_cand_1",
+          "tier": "t1",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.15,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "candidate_id": "t1_softmax_cand_2",
+          "tier": "t1",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.0999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 54.54545454545455,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "candidate_id": "t1_softmax_cand_3",
+          "tier": "t1",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.0499999999999998,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t1_softmax",
+          "candidate_id": "t1_softmax_cand_4",
+          "tier": "t1",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 0.9999999999999999,
+          "baseline_latency_ms": 1.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 60.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.0499999999999998
+      }
+    },
+    {
+      "benchmark_id": "t2_add_rmsnorm_cast",
+      "op_name": "add_rmsnorm_cast",
+      "op_type": "normalization",
+      "tier": "t2",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t2_add_rmsnorm_cast",
+        "op_name": "add_rmsnorm_cast",
+        "op_type": "normalization",
+        "dtype": "float16",
+        "input_shapes": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t2_add_rmsnorm_cast_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=add_rmsnorm_cast",
+            "type=normalization",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t2_add_rmsnorm_cast_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=add_rmsnorm_cast",
+            "type=normalization",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t2_add_rmsnorm_cast_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=add_rmsnorm_cast",
+            "type=normalization",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t2_add_rmsnorm_cast_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=add_rmsnorm_cast",
+            "type=normalization",
+            "dtype=float16"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t2_add_rmsnorm_cast",
+          "candidate_id": "t2_add_rmsnorm_cast_cand_1",
+          "tier": "t2",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.7249999999999999,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t2_add_rmsnorm_cast",
+          "candidate_id": "t2_add_rmsnorm_cast_cand_2",
+          "tier": "t2",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.65,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 81.81818181818181,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t2_add_rmsnorm_cast",
+          "candidate_id": "t2_add_rmsnorm_cast_cand_3",
+          "tier": "t2",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.5749999999999997,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t2_add_rmsnorm_cast",
+          "candidate_id": "t2_add_rmsnorm_cast_cand_4",
+          "tier": "t2",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.4999999999999998,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 90.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.5749999999999997
+      }
+    },
+    {
+      "benchmark_id": "t2_add_rmsnorm_quant",
+      "op_name": "add_rmsnorm_quant",
+      "op_type": "normalization",
+      "tier": "t2",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t2_add_rmsnorm_quant",
+        "op_name": "add_rmsnorm_quant",
+        "op_type": "normalization",
+        "dtype": "float32",
+        "input_shapes": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t2_add_rmsnorm_quant_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=add_rmsnorm_quant",
+            "type=normalization",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t2_add_rmsnorm_quant_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=add_rmsnorm_quant",
+            "type=normalization",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t2_add_rmsnorm_quant_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=add_rmsnorm_quant",
+            "type=normalization",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t2_add_rmsnorm_quant_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=add_rmsnorm_quant",
+            "type=normalization",
+            "dtype=float32"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t2_add_rmsnorm_quant",
+          "candidate_id": "t2_add_rmsnorm_quant_cand_1",
+          "tier": "t2",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.7249999999999999,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t2_add_rmsnorm_quant",
+          "candidate_id": "t2_add_rmsnorm_quant_cand_2",
+          "tier": "t2",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.65,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 81.81818181818181,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t2_add_rmsnorm_quant",
+          "candidate_id": "t2_add_rmsnorm_quant_cand_3",
+          "tier": "t2",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.5749999999999997,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t2_add_rmsnorm_quant",
+          "candidate_id": "t2_add_rmsnorm_quant_cand_4",
+          "tier": "t2",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.4999999999999998,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 90.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.5749999999999997
+      }
+    },
+    {
+      "benchmark_id": "t2_moe_topk_softmax",
+      "op_name": "moe_topk_softmax",
+      "op_type": "softmax",
+      "tier": "t2",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t2_moe_topk_softmax",
+        "op_name": "moe_topk_softmax",
+        "op_type": "softmax",
+        "dtype": "float32",
+        "input_shapes": [
+          [
+            1024,
+            8
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t2_moe_topk_softmax_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=moe_topk_softmax",
+            "type=softmax",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t2_moe_topk_softmax_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=moe_topk_softmax",
+            "type=softmax",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t2_moe_topk_softmax_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=moe_topk_softmax",
+            "type=softmax",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t2_moe_topk_softmax_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=moe_topk_softmax",
+            "type=softmax",
+            "dtype=float32"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t2_moe_topk_softmax",
+          "candidate_id": "t2_moe_topk_softmax_cand_1",
+          "tier": "t2",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.7249999999999999,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t2_moe_topk_softmax",
+          "candidate_id": "t2_moe_topk_softmax_cand_2",
+          "tier": "t2",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.65,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 81.81818181818181,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t2_moe_topk_softmax",
+          "candidate_id": "t2_moe_topk_softmax_cand_3",
+          "tier": "t2",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.5749999999999997,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t2_moe_topk_softmax",
+          "candidate_id": "t2_moe_topk_softmax_cand_4",
+          "tier": "t2",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.4999999999999998,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 90.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.5749999999999997
+      }
+    },
+    {
+      "benchmark_id": "t2_rope",
+      "op_name": "rope",
+      "op_type": "position_embedding",
+      "tier": "t2",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t2_rope",
+        "op_name": "rope",
+        "op_type": "position_embedding",
+        "dtype": "float16",
+        "input_shapes": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "unknown"
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t2_rope_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=rope",
+            "type=position_embedding",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t2_rope_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=rope",
+            "type=position_embedding",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t2_rope_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=rope",
+            "type=position_embedding",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t2_rope_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=rope",
+            "type=position_embedding",
+            "dtype=float16"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t2_rope",
+          "candidate_id": "t2_rope_cand_1",
+          "tier": "t2",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.7249999999999999,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t2_rope",
+          "candidate_id": "t2_rope_cand_2",
+          "tier": "t2",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.65,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 81.81818181818181,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t2_rope",
+          "candidate_id": "t2_rope_cand_3",
+          "tier": "t2",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 1.5749999999999997,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t2_rope",
+          "candidate_id": "t2_rope_cand_4",
+          "tier": "t2",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.4999999999999998,
+          "baseline_latency_ms": 1.5,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 90.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 1.5749999999999997
+      }
+    },
+    {
+      "benchmark_id": "t3_causal_conv1d",
+      "op_name": "causal_conv1d",
+      "op_type": "convolution",
+      "tier": "t3",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t3_causal_conv1d",
+        "op_name": "causal_conv1d",
+        "op_type": "convolution",
+        "dtype": "float16",
+        "input_shapes": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t3_causal_conv1d_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=causal_conv1d",
+            "type=convolution",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t3_causal_conv1d_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=causal_conv1d",
+            "type=convolution",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t3_causal_conv1d_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=causal_conv1d",
+            "type=convolution",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t3_causal_conv1d_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=causal_conv1d",
+            "type=convolution",
+            "dtype=float16"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t3_causal_conv1d",
+          "candidate_id": "t3_causal_conv1d_cand_1",
+          "tier": "t3",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 2.3,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t3_causal_conv1d",
+          "candidate_id": "t3_causal_conv1d_cand_2",
+          "tier": "t3",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 2.1999999999999997,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 109.0909090909091,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t3_causal_conv1d",
+          "candidate_id": "t3_causal_conv1d_cand_3",
+          "tier": "t3",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 2.0999999999999996,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t3_causal_conv1d",
+          "candidate_id": "t3_causal_conv1d_cand_4",
+          "tier": "t3",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.9999999999999998,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 120.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 2.0999999999999996
+      }
+    },
+    {
+      "benchmark_id": "t3_decode_mla",
+      "op_name": "decode_mla",
+      "op_type": "attention",
+      "tier": "t3",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t3_decode_mla",
+        "op_name": "decode_mla",
+        "op_type": "attention",
+        "dtype": "float32",
+        "input_shapes": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t3_decode_mla_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=decode_mla",
+            "type=attention",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t3_decode_mla_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=decode_mla",
+            "type=attention",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t3_decode_mla_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=decode_mla",
+            "type=attention",
+            "dtype=float32"
+          ]
+        },
+        {
+          "candidate_id": "t3_decode_mla_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=decode_mla",
+            "type=attention",
+            "dtype=float32"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t3_decode_mla",
+          "candidate_id": "t3_decode_mla_cand_1",
+          "tier": "t3",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 2.3,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t3_decode_mla",
+          "candidate_id": "t3_decode_mla_cand_2",
+          "tier": "t3",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 2.1999999999999997,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 109.0909090909091,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t3_decode_mla",
+          "candidate_id": "t3_decode_mla_cand_3",
+          "tier": "t3",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 2.0999999999999996,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t3_decode_mla",
+          "candidate_id": "t3_decode_mla_cand_4",
+          "tier": "t3",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.9999999999999998,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 120.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 2.0999999999999996
+      }
+    },
+    {
+      "benchmark_id": "t3_layernorm_gated",
+      "op_name": "layernorm_gated",
+      "op_type": "normalization",
+      "tier": "t3",
+      "mode": "dry_run",
+      "plan": {
+        "benchmark_id": "t3_layernorm_gated",
+        "op_name": "layernorm_gated",
+        "op_type": "normalization",
+        "dtype": "float16",
+        "input_shapes": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t3_layernorm_gated_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=layernorm_gated",
+            "type=normalization",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t3_layernorm_gated_cand_2",
+          "strategy": "template_reuse",
+          "notes": [
+            "op=layernorm_gated",
+            "type=normalization",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t3_layernorm_gated_cand_3",
+          "strategy": "shape_specialized",
+          "notes": [
+            "op=layernorm_gated",
+            "type=normalization",
+            "dtype=float16"
+          ]
+        },
+        {
+          "candidate_id": "t3_layernorm_gated_cand_4",
+          "strategy": "performance_oriented",
+          "notes": [
+            "op=layernorm_gated",
+            "type=normalization",
+            "dtype=float16"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "benchmark_id": "t3_layernorm_gated",
+          "candidate_id": "t3_layernorm_gated_cand_1",
+          "tier": "t3",
+          "strategy": "correctness_first",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 2.3,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.8695652173913044,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t3_layernorm_gated",
+          "candidate_id": "t3_layernorm_gated_cand_2",
+          "tier": "t3",
+          "strategy": "template_reuse",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 2.1999999999999997,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.9090909090909092,
+          "weighted_score": 109.0909090909091,
+          "error_type": null
+        },
+        {
+          "benchmark_id": "t3_layernorm_gated",
+          "candidate_id": "t3_layernorm_gated_cand_3",
+          "tier": "t3",
+          "strategy": "shape_specialized",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": false,
+          "max_abs_error": null,
+          "max_rel_error": null,
+          "latency_ms": 2.0999999999999996,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 0.9523809523809526,
+          "weighted_score": 0.0,
+          "error_type": "dry_run_wrong_result"
+        },
+        {
+          "benchmark_id": "t3_layernorm_gated",
+          "candidate_id": "t3_layernorm_gated_cand_4",
+          "tier": "t3",
+          "strategy": "performance_oriented",
+          "compile_success": true,
+          "runtime_success": true,
+          "correct_i": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "latency_ms": 1.9999999999999998,
+          "baseline_latency_ms": 2.0,
+          "speedup_i": 1.0000000000000002,
+          "weighted_score": 120.0,
+          "error_type": null
+        }
+      ],
+      "summary": {
+        "candidate_count": 4.0,
+        "pass_at_1": 0.0,
+        "pass_at_4": 1.0,
+        "fast_1_0": 0.25,
+        "fast_1_1": 0.0,
+        "fast_1_2": 0.0,
+        "mean_correct_latency_ms": 2.0999999999999996
+      }
+    }
+  ],
+  "overall_summary": {
+    "candidate_count": 52.0,
+    "pass_at_1": 0.0,
+    "pass_at_4": 1.0,
+    "fast_1_0": 0.25,
+    "fast_1_1": 0.0,
+    "fast_1_2": 0.0,
+    "mean_correct_latency_ms": 1.4538461538461538
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-05-31T10:20:31.635438",
+  "python": {
+    "version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "D:\\anaconda\\python.exe"
+  },
+  "platform": {
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "modules": {
+    "torch": {
+      "available": false,
+      "version": null,
+      "error": "ModuleNotFoundError: No module named 'torch'",
+      "has_npu_attr": false,
+      "npu_available": false,
+      "npu_device_count": null,
+      "npu_device_name": null
+    },
+    "torch_npu": {
+      "available": false,
+      "version": null,
+      "error": "ModuleNotFoundError: No module named 'torch_npu'"
+    },
+    "mindspore": {
+      "available": false,
+      "version": null,
+      "error": "ModuleNotFoundError: No module named 'mindspore'"
+    },
+    "akg": {
+      "available": false,
+      "version": null,
+      "error": "ModuleNotFoundError: No module named 'akg'"
+    }
+  },
+  "npu": {
+    "torch_has_npu_attr": false,
+    "torch_npu_available": false,
+    "device_count": null,
+    "device_name": null
+  },
+  "ready_for_official_runner": false
+}

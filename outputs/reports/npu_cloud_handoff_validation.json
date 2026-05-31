@@ -1,0 +1,42 @@
+{
+  "status": "valid",
+  "archive_path": "D:\\pyproject\\NPUAgent\\outputs\\cloud_handoff\\npu_cloud_handoff.tar.gz",
+  "archive_sha256": "59018ae2f82b4c18279b9975f90a3b54c70892cbf427b68a938f3deadb884650",
+  "archive_size_bytes": 487324,
+  "bundle_name": "npu_cloud_handoff",
+  "member_count": 493,
+  "manifest_status": "complete",
+  "manifest_file_count": 491,
+  "manifest_archive_sha256": null,
+  "archive_sha256_matches_manifest": true,
+  "required_members": [
+    "HANDOFF_MANIFEST.json",
+    "CLOUD_COMMANDS.md",
+    "README.md",
+    "scripts/run_npu_cloud_official_flow.py",
+    "scripts/check_npu_environment.py",
+    "scripts/run_candidate_group_benchmark_iteration.py",
+    ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py",
+    ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/validate_submission.py",
+    "outputs/submissions/rag_agent_cand1.tar.gz",
+    "outputs/submissions/rag_agent_cand2.tar.gz",
+    "outputs/submissions/rag_agent_cand3.tar.gz",
+    "outputs/submissions/rag_agent_cand4.tar.gz",
+    "outputs/submissions/rag_agent_repaired_group_cand1.tar.gz",
+    "outputs/submissions/rag_agent_repaired_group_cand2.tar.gz",
+    "outputs/submissions/rag_agent_repaired_group_cand3.tar.gz",
+    "outputs/submissions/rag_agent_repaired_group_cand4.tar.gz"
+  ],
+  "missing_required_members": [],
+  "forbidden_members": [
+    "data/project_profile.json"
+  ],
+  "forbidden_members_present": [],
+  "file_verification": {
+    "checked_file_count": 491,
+    "failure_count": 0,
+    "failures": [],
+    "passed": true
+  },
+  "npu_score_boundary": "This validation checks handoff bundle integrity only. It does not prove real Ascend NPU correctness or performance."
+}

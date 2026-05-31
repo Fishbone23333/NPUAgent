@@ -1,0 +1,464 @@
+{
+  "manifest": {
+    "schema_version": "0.2",
+    "status": "real_benchmark_synced_static_scan",
+    "task_count": 13,
+    "counts_by_type": {
+      "activation": 3,
+      "matmul": 2,
+      "softmax": 2,
+      "normalization": 3,
+      "position_embedding": 1,
+      "convolution": 1,
+      "attention": 1
+    }
+  },
+  "dry_run": {
+    "candidate_count": 52.0,
+    "pass_at_1": 0.0,
+    "pass_at_4": 1.0,
+    "fast_1_0": 0.25,
+    "fast_1_1": 0.0,
+    "fast_1_2": 0.0,
+    "mean_correct_latency_ms": 1.4538461538461538,
+    "compile_success_rate": 1.0,
+    "runtime_success_rate": 1.0,
+    "correct_count": 26,
+    "failure_type_counts": {
+      "dry_run_wrong_result": 26
+    }
+  },
+  "runner": {
+    "candidate_count": 1.0,
+    "pass_at_1": 1.0,
+    "pass_at_4": 1.0,
+    "fast_1_0": 0.0,
+    "fast_1_1": 0.0,
+    "fast_1_2": 0.0,
+    "mean_correct_latency_ms": 1.1111111111111112,
+    "compile_success_rate": 1.0,
+    "runtime_success_rate": 1.0,
+    "correct_count": 1,
+    "failure_type_counts": {}
+  },
+  "runner_device": "npu",
+  "npu_verified": false,
+  "candidate_group": {
+    "available": false,
+    "team_prefix": null,
+    "task_count": 0,
+    "candidate_count": 0,
+    "task_pass_at_1": 0.0,
+    "task_pass_at_4": 0.0,
+    "task_fast_1_0": 0.0,
+    "task_fast_1_1": 0.0,
+    "task_fast_1_2": 0.0,
+    "devices": [],
+    "npu_verified": false
+  },
+  "fix_plan": {
+    "failed_count": 0,
+    "error_type_counts": {},
+    "suggestion_count": 0
+  },
+  "assets": {
+    "document_count": 16,
+    "counts_by_type": {
+      "doc": 7,
+      "prompt": 4,
+      "skill": 5
+    },
+    "sample_results": [
+      {
+        "score": 5,
+        "asset_id": "docs::benchmark_notes::t1_gelu.md",
+        "asset_type": "doc",
+        "path": "docs/benchmark_notes/t1_gelu.md",
+        "title": "t1_gelu Case Note"
+      },
+      {
+        "score": 3,
+        "asset_id": "docs::benchmark_notes::manifest_summary.md",
+        "asset_type": "doc",
+        "path": "docs/benchmark_notes/manifest_summary.md",
+        "title": "Benchmark Manifest Summary"
+      },
+      {
+        "score": 2,
+        "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md",
+        "asset_type": "doc",
+        "path": "docs/failure_cases/t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md",
+        "title": "Failure Case: t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result"
+      },
+      {
+        "score": 2,
+        "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md",
+        "asset_type": "doc",
+        "path": "docs/failure_cases/t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md",
+        "title": "Failure Case: t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result"
+      },
+      {
+        "score": 2,
+        "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md",
+        "asset_type": "doc",
+        "path": "docs/failure_cases/t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md",
+        "title": "Failure Case: t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result"
+      }
+    ]
+  },
+  "submissions": {
+    "team_dirs": [
+      {
+        "name": "baseline_copy",
+        "case_files": 13,
+        "meta": {
+          "team_name": "baseline_copy",
+          "description": "Auto-generated baseline copy submission for runner wiring validation."
+        }
+      },
+      {
+        "name": "rag_agent",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent",
+          "description": "Planner+Retriever+Coder generated submission with rule-based first candidates.",
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ]
+        }
+      },
+      {
+        "name": "rag_agent_cand1",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent_cand1",
+          "group_name": "rag_agent",
+          "candidate_index": 1,
+          "candidate_count": 4,
+          "description": "Candidate-group submission for Pass@4 evaluation.",
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ]
+        }
+      },
+      {
+        "name": "rag_agent_cand2",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent_cand2",
+          "group_name": "rag_agent",
+          "candidate_index": 2,
+          "candidate_count": 4,
+          "description": "Candidate-group submission for Pass@4 evaluation.",
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ]
+        }
+      },
+      {
+        "name": "rag_agent_cand3",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent_cand3",
+          "group_name": "rag_agent",
+          "candidate_index": 3,
+          "candidate_count": 4,
+          "description": "Candidate-group submission for Pass@4 evaluation.",
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ]
+        }
+      },
+      {
+        "name": "rag_agent_cand4",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent_cand4",
+          "group_name": "rag_agent",
+          "candidate_index": 4,
+          "candidate_count": 4,
+          "description": "Candidate-group submission for Pass@4 evaluation.",
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ]
+        }
+      },
+      {
+        "name": "rag_agent_repaired",
+        "case_files": 6,
+        "meta": {
+          "team_name": "rag_agent_repaired",
+          "description": "Repaired submission generated from FixerAgent fix plan.",
+          "base_team": "rag_agent",
+          "fix_plan": "outputs\\fixes\\imported_runner_runner_report_sample_fix_plan.json"
+        }
+      },
+      {
+        "name": "rag_agent_repaired_group_cand1",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent_repaired_group_cand1",
+          "group_name": "rag_agent_repaired_group",
+          "candidate_index": 1,
+          "base_team": "rag_agent_cand1",
+          "description": "Candidate-group repair generated from failure-case library.",
+          "failure_case_count": 1,
+          "repair_files": [
+            "outputs\\submissions\\rag_agent_repaired_group_cand1\\t1\\softmax.py"
+          ],
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ],
+          "inherited_case_count": 13,
+          "case_file_count": 13
+        }
+      },
+      {
+        "name": "rag_agent_repaired_group_cand2",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent_repaired_group_cand2",
+          "group_name": "rag_agent_repaired_group",
+          "candidate_index": 2,
+          "base_team": "rag_agent_cand2",
+          "description": "Candidate-group repair generated from failure-case library.",
+          "failure_case_count": 0,
+          "repair_files": [],
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ],
+          "inherited_case_count": 13,
+          "case_file_count": 13
+        }
+      },
+      {
+        "name": "rag_agent_repaired_group_cand3",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent_repaired_group_cand3",
+          "group_name": "rag_agent_repaired_group",
+          "candidate_index": 3,
+          "base_team": "rag_agent_cand3",
+          "description": "Candidate-group repair generated from failure-case library.",
+          "failure_case_count": 1,
+          "repair_files": [
+            "outputs\\submissions\\rag_agent_repaired_group_cand3\\t1\\softmax.py"
+          ],
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ],
+          "inherited_case_count": 13,
+          "case_file_count": 13
+        }
+      },
+      {
+        "name": "rag_agent_repaired_group_cand4",
+        "case_files": 13,
+        "meta": {
+          "team_name": "rag_agent_repaired_group_cand4",
+          "group_name": "rag_agent_repaired_group",
+          "candidate_index": 4,
+          "base_team": "rag_agent_cand4",
+          "description": "Candidate-group repair generated from failure-case library.",
+          "failure_case_count": 1,
+          "repair_files": [
+            "outputs\\submissions\\rag_agent_repaired_group_cand4\\t1\\softmax.py"
+          ],
+          "generated_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax",
+            "t2_add_rmsnorm_cast",
+            "t2_add_rmsnorm_quant",
+            "t2_moe_topk_softmax",
+            "t2_rope",
+            "t3_causal_conv1d",
+            "t3_decode_mla",
+            "t3_layernorm_gated"
+          ],
+          "inherited_case_count": 13,
+          "case_file_count": 13
+        }
+      },
+      {
+        "name": "rag_agent_repaired_iter",
+        "case_files": 6,
+        "meta": {
+          "team_name": "rag_agent_repaired_iter",
+          "description": "One-click repair iteration generated from runner metrics and FixerAgent suggestions.",
+          "base_team": "rag_agent",
+          "failed_count": 1
+        }
+      },
+      {
+        "name": "rule_based_agent",
+        "case_files": 6,
+        "meta": {
+          "team_name": "rule_based_agent",
+          "description": "Rule-based first-pass ModelNew submission generated by NPUAgent.",
+          "supported_cases": [
+            "t1_fused_silu_and_mul",
+            "t1_gelu",
+            "t1_matmul_basic",
+            "t1_matmul_biasadd",
+            "t1_sigmoid_scale_sum",
+            "t1_softmax"
+          ]
+        }
+      }
+    ],
+    "packages": [
+      {
+        "name": "baseline_copy.tar.gz",
+        "size_bytes": 5868
+      },
+      {
+        "name": "rag_agent.tar.gz",
+        "size_bytes": 2696
+      },
+      {
+        "name": "rag_agent_cand1.tar.gz",
+        "size_bytes": 2744
+      },
+      {
+        "name": "rag_agent_cand2.tar.gz",
+        "size_bytes": 2641
+      },
+      {
+        "name": "rag_agent_cand3.tar.gz",
+        "size_bytes": 2670
+      },
+      {
+        "name": "rag_agent_cand4.tar.gz",
+        "size_bytes": 2692
+      },
+      {
+        "name": "rag_agent_repaired.tar.gz",
+        "size_bytes": 1047
+      },
+      {
+        "name": "rag_agent_repaired_group_cand1.tar.gz",
+        "size_bytes": 2915
+      },
+      {
+        "name": "rag_agent_repaired_group_cand2.tar.gz",
+        "size_bytes": 2729
+      },
+      {
+        "name": "rag_agent_repaired_group_cand3.tar.gz",
+        "size_bytes": 2811
+      },
+      {
+        "name": "rag_agent_repaired_group_cand4.tar.gz",
+        "size_bytes": 2871
+      },
+      {
+        "name": "rag_agent_repaired_iter.tar.gz",
+        "size_bytes": 1045
+      },
+      {
+        "name": "rule_based_agent.tar.gz",
+        "size_bytes": 970
+      }
+    ]
+  }
+}

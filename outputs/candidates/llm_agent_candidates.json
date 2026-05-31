@@ -1,0 +1,240 @@
+{
+  "team": "llm_agent",
+  "backend": "fixture",
+  "backend_verified": false,
+  "model": "fixture-codegen",
+  "selected_cases": [
+    "t1_gelu"
+  ],
+  "written_files": [],
+  "records": [
+    {
+      "benchmark_id": "t1_gelu",
+      "task": {
+        "op_name": "gelu",
+        "op_type": "activation",
+        "tier": "t1",
+        "dtype": "float32"
+      },
+      "plan": {
+        "benchmark_id": "t1_gelu",
+        "op_name": "gelu",
+        "op_type": "activation",
+        "dtype": "float32",
+        "input_shapes": [
+          [
+            32,
+            512,
+            1024
+          ]
+        ],
+        "output_shape": "unknown_static_scan_required",
+        "generation_hints": [
+          "Generate a conservative correctness-first candidate."
+        ],
+        "validation_hints": [
+          "Compare against the reference implementation with tolerance."
+        ],
+        "performance_hints": [
+          "Measure only candidates that passed correctness checks."
+        ]
+      },
+      "retrieval": {
+        "query": "t1_gelu gelu activation float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. GELU (Gaussian Error Linear Unit) activation function operation.\nThis operation is commonly used in neural networks for:\n- Activation function in transformer models (BERT, GPT)\n- Provides smooth approximation to ReLU\n- Often performs better than ReLU in deep networks\n\nFormula: output = 0.5 * input * (1 + erf(input / sqrt(2))) prompt skill correctness performance",
+        "results": [
+          {
+            "score": 34,
+            "asset_id": "docs::benchmark_notes::t1_gelu.md",
+            "asset_type": "doc",
+            "path": "docs/benchmark_notes/t1_gelu.md",
+            "title": "t1_gelu Case Note"
+          },
+          {
+            "score": 32,
+            "asset_id": "prompts::fixer::error_repair.md",
+            "asset_type": "prompt",
+            "path": "prompts/fixer/error_repair.md",
+            "title": "Fixer Agent Prompt"
+          },
+          {
+            "score": 0,
+            "asset_id": "prompts::planner::base.md",
+            "asset_type": "prompt",
+            "path": "prompts/planner/base.md",
+            "title": "Planner Agent Prompt",
+            "reason": "multi_agent_prompt_contract"
+          },
+          {
+            "score": 0,
+            "asset_id": "prompts::coder::akg_candidate.md",
+            "asset_type": "prompt",
+            "path": "prompts/coder/akg_candidate.md",
+            "title": "Coder Agent Prompt",
+            "reason": "multi_agent_prompt_contract"
+          },
+          {
+            "score": 0,
+            "asset_id": "prompts::reporter::report.md",
+            "asset_type": "prompt",
+            "path": "prompts/reporter/report.md",
+            "title": "Reporter Agent Prompt",
+            "reason": "reporting_prompt_contract"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::performance::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/performance/SKILL.md",
+            "title": "性能评测与优化技能",
+            "reason": "competition_performance_metrics"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::error_fix::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/error_fix/SKILL.md",
+            "title": "错误修复技能",
+            "reason": "repair_loop_skill"
+          },
+          {
+            "score": 0,
+            "asset_id": "skills::base_ops::SKILL.md",
+            "asset_type": "skill",
+            "path": "skills/base_ops/SKILL.md",
+            "title": "基础逐元素算子生成技能",
+            "reason": "elementwise_or_activation_skill"
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "candidate_id": "t1_gelu_cand_1",
+          "strategy": "correctness_first",
+          "notes": [
+            "op=gelu",
+            "type=activation",
+            "dtype=float32",
+            "llm_provider=fixture",
+            "llm_model=fixture-codegen",
+            "llm backend is fixture/unverified; do not count as real AI evidence"
+          ],
+          "source": "llm_fixture",
+          "code": "import torch\nimport torch.nn as nn\n\nclass ModelNew(nn.Module):\n    def __init__(self):\n        super(ModelNew, self).__init__()\n\n    def forward(self, input_tensor):\n        return input_tensor\n",
+          "retrieval_context": [
+            {
+              "score": 34,
+              "asset_id": "docs::benchmark_notes::t1_gelu.md",
+              "asset_type": "doc",
+              "path": "docs/benchmark_notes/t1_gelu.md",
+              "title": "t1_gelu Case Note"
+            },
+            {
+              "score": 32,
+              "asset_id": "prompts::fixer::error_repair.md",
+              "asset_type": "prompt",
+              "path": "prompts/fixer/error_repair.md",
+              "title": "Fixer Agent Prompt"
+            },
+            {
+              "score": 0,
+              "asset_id": "prompts::planner::base.md",
+              "asset_type": "prompt",
+              "path": "prompts/planner/base.md",
+              "title": "Planner Agent Prompt",
+              "reason": "multi_agent_prompt_contract"
+            },
+            {
+              "score": 0,
+              "asset_id": "prompts::coder::akg_candidate.md",
+              "asset_type": "prompt",
+              "path": "prompts/coder/akg_candidate.md",
+              "title": "Coder Agent Prompt",
+              "reason": "multi_agent_prompt_contract"
+            },
+            {
+              "score": 0,
+              "asset_id": "prompts::reporter::report.md",
+              "asset_type": "prompt",
+              "path": "prompts/reporter/report.md",
+              "title": "Reporter Agent Prompt",
+              "reason": "reporting_prompt_contract"
+            },
+            {
+              "score": 0,
+              "asset_id": "skills::performance::SKILL.md",
+              "asset_type": "skill",
+              "path": "skills/performance/SKILL.md",
+              "title": "性能评测与优化技能",
+              "reason": "competition_performance_metrics"
+            },
+            {
+              "score": 0,
+              "asset_id": "skills::error_fix::SKILL.md",
+              "asset_type": "skill",
+              "path": "skills/error_fix/SKILL.md",
+              "title": "错误修复技能",
+              "reason": "repair_loop_skill"
+            },
+            {
+              "score": 0,
+              "asset_id": "skills::base_ops::SKILL.md",
+              "asset_type": "skill",
+              "path": "skills/base_ops/SKILL.md",
+              "title": "基础逐元素算子生成技能",
+              "reason": "elementwise_or_activation_skill"
+            }
+          ],
+          "llm_metadata": {
+            "provider": "fixture",
+            "model": "fixture-codegen",
+            "backend_verified": false,
+            "latency_ms": 0.001400010660290718,
+            "response_metadata": {
+              "mode": "offline_fixture",
+              "request": {
+                "benchmark_id": "t1_gelu",
+                "strategy": "correctness_first",
+                "system_prompt": "你是 AKG/AIKG 算子候选代码生成 Agent。只输出一个可提交的 Python 文件内容，必须包含 ModelNew 类和 forward 方法；不要输出解释性长文。",
+                "user_prompt": "Benchmark: t1_gelu\nOperator: gelu\nOperator type: activation\nStrategy: correctness_first\nDType: float32\nInput shapes: [[32, 512, 1024]]\nOutput shape: \"unknown_static_scan_required\"\nForward args: [\"input_tensor\"]\nInit args: []\nTask doc: GELU (Gaussian Error Linear Unit) activation function operation.\nThis operation is commonly used in neural networks for:\n- Activation function in transformer models (BERT, GPT)\n- Provides smooth approximation to ReLU\n- Often performs better than ReLU in deep networks\n\nFormula: output = 0.5 * input * (1 + erf(input / sqrt(2)))\nGeneration hints:\n- Generate a conservative correctness-first candidate.\nValidation hints:\n- Compare against the reference implementation with tolerance.\nPerformance hints:\n- Measure only candidates that passed correctness checks.\nRetrieved context assets:\n- docs/benchmark_notes/t1_gelu.md: t1_gelu Case Note (reason=search, score=34)\n- prompts/fixer/error_repair.md: Fixer Agent Prompt (reason=search, score=32)\n- prompts/planner/base.md: Planner Agent Prompt (reason=multi_agent_prompt_contract, score=0)\n- prompts/coder/akg_candidate.md: Coder Agent Prompt (reason=multi_agent_prompt_contract, score=0)\n- prompts/reporter/report.md: Reporter Agent Prompt (reason=reporting_prompt_contract, score=0)\n- skills/performance/SKILL.md: 性能评测与优化技能 (reason=competition_performance_metrics, score=0)\n- skills/error_fix/SKILL.md: 错误修复技能 (reason=repair_loop_skill, score=0)\n- skills/base_ops/SKILL.md: 基础逐元素算子生成技能 (reason=elementwise_or_activation_skill, score=0)\n\nReturn only Python code. If using torch_npu, include a safe fallback path.",
+                "metadata": {
+                  "task": {
+                    "benchmark_id": "t1_gelu",
+                    "tier": "t1",
+                    "op_name": "gelu",
+                    "op_type": "activation",
+                    "forward_args": [
+                      "input_tensor"
+                    ],
+                    "init_args": []
+                  },
+                  "retrieved_context_count": 8
+                }
+              }
+            },
+            "request": {
+              "benchmark_id": "t1_gelu",
+              "strategy": "correctness_first",
+              "system_prompt": "你是 AKG/AIKG 算子候选代码生成 Agent。只输出一个可提交的 Python 文件内容，必须包含 ModelNew 类和 forward 方法；不要输出解释性长文。",
+              "user_prompt": "Benchmark: t1_gelu\nOperator: gelu\nOperator type: activation\nStrategy: correctness_first\nDType: float32\nInput shapes: [[32, 512, 1024]]\nOutput shape: \"unknown_static_scan_required\"\nForward args: [\"input_tensor\"]\nInit args: []\nTask doc: GELU (Gaussian Error Linear Unit) activation function operation.\nThis operation is commonly used in neural networks for:\n- Activation function in transformer models (BERT, GPT)\n- Provides smooth approximation to ReLU\n- Often performs better than ReLU in deep networks\n\nFormula: output = 0.5 * input * (1 + erf(input / sqrt(2)))\nGeneration hints:\n- Generate a conservative correctness-first candidate.\nValidation hints:\n- Compare against the reference implementation with tolerance.\nPerformance hints:\n- Measure only candidates that passed correctness checks.\nRetrieved context assets:\n- docs/benchmark_notes/t1_gelu.md: t1_gelu Case Note (reason=search, score=34)\n- prompts/fixer/error_repair.md: Fixer Agent Prompt (reason=search, score=32)\n- prompts/planner/base.md: Planner Agent Prompt (reason=multi_agent_prompt_contract, score=0)\n- prompts/coder/akg_candidate.md: Coder Agent Prompt (reason=multi_agent_prompt_contract, score=0)\n- prompts/reporter/report.md: Reporter Agent Prompt (reason=reporting_prompt_contract, score=0)\n- skills/performance/SKILL.md: 性能评测与优化技能 (reason=competition_performance_metrics, score=0)\n- skills/error_fix/SKILL.md: 错误修复技能 (reason=repair_loop_skill, score=0)\n- skills/base_ops/SKILL.md: 基础逐元素算子生成技能 (reason=elementwise_or_activation_skill, score=0)\n\nReturn only Python code. If using torch_npu, include a safe fallback path.",
+              "metadata": {
+                "task": {
+                  "benchmark_id": "t1_gelu",
+                  "tier": "t1",
+                  "op_name": "gelu",
+                  "op_type": "activation",
+                  "forward_args": [
+                    "input_tensor"
+                  ],
+                  "init_args": []
+                },
+                "retrieved_context_count": 8
+              }
+            }
+          }
+        }
+      ],
+      "written_candidate": null
+    }
+  ],
+  "evidence_boundary": "fixture backend is only for local plumbing tests. Development audit accepts real LLM evidence only when candidate llm_metadata.backend_verified is true and provider is not fixture."
+}

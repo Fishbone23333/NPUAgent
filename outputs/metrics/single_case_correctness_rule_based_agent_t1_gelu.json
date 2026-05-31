@@ -1,0 +1,12 @@
+{
+  "benchmark_id": "t1_gelu",
+  "team": "rule_based_agent",
+  "reference_path": "D:\\pyproject\\NPUAgent\\.external\\akg\\akg_agents\\benchmark\\akg_kernels_bench_lite\\t1\\gelu.py",
+  "solution_path": "D:\\pyproject\\NPUAgent\\outputs\\submissions\\rule_based_agent\\t1\\gelu.py",
+  "rtol": 0.01,
+  "atol": 0.01,
+  "status": "skipped_missing_torch",
+  "correct_i": null,
+  "error_type": "missing_dependency",
+  "detail": "No module named 'torch'"
+}

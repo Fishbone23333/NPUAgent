@@ -1,0 +1,1714 @@
+{
+  "status": "complete",
+  "case_count": 13,
+  "record_count": 52,
+  "strategy_counts": {
+    "correctness_first": 13,
+    "performance_oriented": 13,
+    "shape_specialized": 13,
+    "template_reuse": 13
+  },
+  "candidate_source_counts": {
+    "rule_based_strategy_template": 52
+  },
+  "retrieved_asset_count": 440,
+  "failure_case_count": 3,
+  "npu_verified_failure_case_count": 0,
+  "repair_record_count": 3,
+  "example_cases": [
+    {
+      "benchmark_id": "t1_fused_silu_and_mul",
+      "op_name": "fused_silu_and_mul",
+      "op_type": "activation",
+      "tier": "t1",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 36,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 22
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 16
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_fused_silu_and_mul_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\fused_silu_and_mul.py",
+        "retrieval_query_prefix": "t1_fused_silu_and_mul fused_silu_and_mul activation float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. SwiGLU: si",
+        "retrieval_result_count": 9,
+        "code_line_count": 13
+      }
+    },
+    {
+      "benchmark_id": "t1_gelu",
+      "op_name": "gelu",
+      "op_type": "activation",
+      "tier": "t1",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 32,
+      "retrieved_asset_type_counts": {
+        "doc": 4,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 34
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 32
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "skills::base_ops::SKILL.md",
+          "asset_type": "skill",
+          "path": "skills/base_ops/SKILL.md",
+          "title": "基础逐元素算子生成技能",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_gelu_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\gelu.py",
+        "retrieval_query_prefix": "t1_gelu gelu activation float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. GELU (Gaussian Error Linear Unit) acti",
+        "retrieval_result_count": 8,
+        "code_line_count": 10
+      }
+    },
+    {
+      "benchmark_id": "t1_matmul_basic",
+      "op_name": "matmul_basic",
+      "op_type": "matmul",
+      "tier": "t1",
+      "dtype": "bfloat16",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 32,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 8
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 6
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 4
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_matmul_basic_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\matmul_basic.py",
+        "retrieval_query_prefix": "t1_matmul_basic matmul_basic matmul bfloat16 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. prompt skill correctness ",
+        "retrieval_result_count": 8,
+        "code_line_count": 10
+      }
+    },
+    {
+      "benchmark_id": "t1_matmul_biasadd",
+      "op_name": "matmul_biasadd",
+      "op_type": "matmul",
+      "tier": "t1",
+      "dtype": "float16",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 36,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 10
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 4
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_matmul_biasadd_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\matmul_biasadd.py",
+        "retrieval_query_prefix": "t1_matmul_biasadd matmul_biasadd matmul float16 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. prompt skill correctne",
+        "retrieval_result_count": 9,
+        "code_line_count": 10
+      }
+    },
+    {
+      "benchmark_id": "t1_sigmoid_scale_sum",
+      "op_name": "sigmoid_scale_sum",
+      "op_type": "activation",
+      "tier": "t1",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 40,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 16
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 13
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 6
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_sigmoid_scale_sum_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\sigmoid_scale_sum.py",
+        "retrieval_query_prefix": "t1_sigmoid_scale_sum sigmoid_scale_sum activation float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. prompt skill",
+        "retrieval_result_count": 10,
+        "code_line_count": 12
+      }
+    }
+  ],
+  "cases": [
+    {
+      "benchmark_id": "t1_fused_silu_and_mul",
+      "op_name": "fused_silu_and_mul",
+      "op_type": "activation",
+      "tier": "t1",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 36,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 22
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 16
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_fused_silu_and_mul_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\fused_silu_and_mul.py",
+        "retrieval_query_prefix": "t1_fused_silu_and_mul fused_silu_and_mul activation float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. SwiGLU: si",
+        "retrieval_result_count": 9,
+        "code_line_count": 13
+      }
+    },
+    {
+      "benchmark_id": "t1_gelu",
+      "op_name": "gelu",
+      "op_type": "activation",
+      "tier": "t1",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 32,
+      "retrieved_asset_type_counts": {
+        "doc": 4,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 34
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 32
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "skills::base_ops::SKILL.md",
+          "asset_type": "skill",
+          "path": "skills/base_ops/SKILL.md",
+          "title": "基础逐元素算子生成技能",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_gelu_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\gelu.py",
+        "retrieval_query_prefix": "t1_gelu gelu activation float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. GELU (Gaussian Error Linear Unit) acti",
+        "retrieval_result_count": 8,
+        "code_line_count": 10
+      }
+    },
+    {
+      "benchmark_id": "t1_matmul_basic",
+      "op_name": "matmul_basic",
+      "op_type": "matmul",
+      "tier": "t1",
+      "dtype": "bfloat16",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 32,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 8
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 6
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 4
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_matmul_basic_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\matmul_basic.py",
+        "retrieval_query_prefix": "t1_matmul_basic matmul_basic matmul bfloat16 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. prompt skill correctness ",
+        "retrieval_result_count": 8,
+        "code_line_count": 10
+      }
+    },
+    {
+      "benchmark_id": "t1_matmul_biasadd",
+      "op_name": "matmul_biasadd",
+      "op_type": "matmul",
+      "tier": "t1",
+      "dtype": "float16",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 36,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 10
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 4
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_matmul_biasadd_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\matmul_biasadd.py",
+        "retrieval_query_prefix": "t1_matmul_biasadd matmul_biasadd matmul float16 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. prompt skill correctne",
+        "retrieval_result_count": 9,
+        "code_line_count": 10
+      }
+    },
+    {
+      "benchmark_id": "t1_sigmoid_scale_sum",
+      "op_name": "sigmoid_scale_sum",
+      "op_type": "activation",
+      "tier": "t1",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 40,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 16
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 13
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 6
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_sigmoid_scale_sum_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\sigmoid_scale_sum.py",
+        "retrieval_query_prefix": "t1_sigmoid_scale_sum sigmoid_scale_sum activation float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. prompt skill",
+        "retrieval_result_count": 10,
+        "code_line_count": 12
+      }
+    },
+    {
+      "benchmark_id": "t1_softmax",
+      "op_name": "softmax",
+      "op_type": "softmax",
+      "tier": "t1",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 44,
+      "retrieved_asset_type_counts": {
+        "doc": 12,
+        "prompt": 16,
+        "skill": 16
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md",
+          "asset_type": "doc",
+          "path": "docs/failure_cases/t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result.md",
+          "title": "Failure Case: t1_softmax__rag_agent_cand1__rag_agent_cand1_t1_softmax__wrong_result",
+          "reference_count": 4,
+          "max_score": 54
+        },
+        {
+          "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md",
+          "asset_type": "doc",
+          "path": "docs/failure_cases/t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result.md",
+          "title": "Failure Case: t1_softmax__rag_agent_cand3__rag_agent_cand3_t1_softmax__wrong_result",
+          "reference_count": 4,
+          "max_score": 54
+        },
+        {
+          "asset_id": "docs::failure_cases::t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md",
+          "asset_type": "doc",
+          "path": "docs/failure_cases/t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result.md",
+          "title": "Failure Case: t1_softmax__rag_agent_cand4__rag_agent_cand4_t1_softmax__wrong_result",
+          "reference_count": 4,
+          "max_score": 54
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 33
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 31
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 3,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 3,
+      "repair_sources": {
+        "rule_based_repair_template": 3
+      },
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t1_softmax_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t1\\softmax.py",
+        "retrieval_query_prefix": "t1_softmax softmax softmax float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. Softmax operation that normalizes t",
+        "retrieval_result_count": 11,
+        "code_line_count": 11
+      }
+    },
+    {
+      "benchmark_id": "t2_add_rmsnorm_cast",
+      "op_name": "add_rmsnorm_cast",
+      "op_type": "normalization",
+      "tier": "t2",
+      "dtype": "float16",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 36,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 13
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 8
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t2_add_rmsnorm_cast_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t2\\add_rmsnorm_cast.py",
+        "retrieval_query_prefix": "t2_add_rmsnorm_cast add_rmsnorm_cast normalization float16 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. Model that ",
+        "retrieval_result_count": 9,
+        "code_line_count": 15
+      }
+    },
+    {
+      "benchmark_id": "t2_add_rmsnorm_quant",
+      "op_name": "add_rmsnorm_quant",
+      "op_type": "normalization",
+      "tier": "t2",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 36,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 15
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 9
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t2_add_rmsnorm_quant_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t2\\add_rmsnorm_quant.py",
+        "retrieval_query_prefix": "t2_add_rmsnorm_quant add_rmsnorm_quant normalization float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. Model tha",
+        "retrieval_result_count": 9,
+        "code_line_count": 14
+      }
+    },
+    {
+      "benchmark_id": "t2_moe_topk_softmax",
+      "op_name": "moe_topk_softmax",
+      "op_type": "softmax",
+      "tier": "t2",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 40,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 16
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 12
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 5
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t2_moe_topk_softmax_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t2\\moe_topk_softmax.py",
+        "retrieval_query_prefix": "t2_moe_topk_softmax moe_topk_softmax softmax float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. prompt skill corr",
+        "retrieval_result_count": 10,
+        "code_line_count": 14
+      }
+    },
+    {
+      "benchmark_id": "t2_rope",
+      "op_name": "rope",
+      "op_type": "position_embedding",
+      "tier": "t2",
+      "dtype": "float16",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 24,
+      "retrieved_asset_type_counts": {
+        "prompt": 16,
+        "skill": 8
+      },
+      "top_assets": [
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 34
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 32
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "skills::error_fix::SKILL.md",
+          "asset_type": "skill",
+          "path": "skills/error_fix/SKILL.md",
+          "title": "错误修复技能",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "skills::performance::SKILL.md",
+          "asset_type": "skill",
+          "path": "skills/performance/SKILL.md",
+          "title": "性能评测与优化技能",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t2_rope_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t2\\rope.py",
+        "retrieval_query_prefix": "t2_rope rope position_embedding float16 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. Rotary Position Embedding (RoP",
+        "retrieval_result_count": 6,
+        "code_line_count": 19
+      }
+    },
+    {
+      "benchmark_id": "t3_causal_conv1d",
+      "op_name": "causal_conv1d",
+      "op_type": "convolution",
+      "tier": "t3",
+      "dtype": "float16",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 24,
+      "retrieved_asset_type_counts": {
+        "prompt": 16,
+        "skill": 8
+      },
+      "top_assets": [
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 32
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 30
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "skills::error_fix::SKILL.md",
+          "asset_type": "skill",
+          "path": "skills/error_fix/SKILL.md",
+          "title": "错误修复技能",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "skills::performance::SKILL.md",
+          "asset_type": "skill",
+          "path": "skills/performance/SKILL.md",
+          "title": "性能评测与优化技能",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t3_causal_conv1d_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t3\\causal_conv1d.py",
+        "retrieval_query_prefix": "t3_causal_conv1d causal_conv1d convolution float16 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. Causal Conv1D for M",
+        "retrieval_result_count": 6,
+        "code_line_count": 20
+      }
+    },
+    {
+      "benchmark_id": "t3_decode_mla",
+      "op_name": "decode_mla",
+      "op_type": "attention",
+      "tier": "t3",
+      "dtype": "float32",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 24,
+      "retrieved_asset_type_counts": {
+        "prompt": 16,
+        "skill": 8
+      },
+      "top_assets": [
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 32
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 30
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "skills::error_fix::SKILL.md",
+          "asset_type": "skill",
+          "path": "skills/error_fix/SKILL.md",
+          "title": "错误修复技能",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "skills::performance::SKILL.md",
+          "asset_type": "skill",
+          "path": "skills/performance/SKILL.md",
+          "title": "性能评测与优化技能",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t3_decode_mla_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t3\\decode_mla.py",
+        "retrieval_query_prefix": "t3_decode_mla decode_mla attention float32 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. Multi-Latent Attention (MLA",
+        "retrieval_result_count": 6,
+        "code_line_count": 38
+      }
+    },
+    {
+      "benchmark_id": "t3_layernorm_gated",
+      "op_name": "layernorm_gated",
+      "op_type": "normalization",
+      "tier": "t3",
+      "dtype": "float16",
+      "candidate_count": 4,
+      "teams": [
+        "rag_agent_cand1",
+        "rag_agent_cand2",
+        "rag_agent_cand3",
+        "rag_agent_cand4"
+      ],
+      "strategies": [
+        "correctness_first",
+        "performance_oriented",
+        "shape_specialized",
+        "template_reuse"
+      ],
+      "candidate_sources": {
+        "rule_based_strategy_template": 4
+      },
+      "planner_hint_count": 4,
+      "retrieved_asset_count": 36,
+      "retrieved_asset_type_counts": {
+        "doc": 8,
+        "prompt": 16,
+        "skill": 12
+      },
+      "top_assets": [
+        {
+          "asset_id": "docs::benchmark_notes::manifest_summary.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/manifest_summary.md",
+          "title": "Benchmark Manifest Summary",
+          "reference_count": 4,
+          "max_score": 21
+        },
+        {
+          "asset_id": "docs::benchmark_notes::t1_gelu.md",
+          "asset_type": "doc",
+          "path": "docs/benchmark_notes/t1_gelu.md",
+          "title": "t1_gelu Case Note",
+          "reference_count": 4,
+          "max_score": 9
+        },
+        {
+          "asset_id": "prompts::coder::akg_candidate.md",
+          "asset_type": "prompt",
+          "path": "prompts/coder/akg_candidate.md",
+          "title": "Coder Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::fixer::error_repair.md",
+          "asset_type": "prompt",
+          "path": "prompts/fixer/error_repair.md",
+          "title": "Fixer Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::planner::base.md",
+          "asset_type": "prompt",
+          "path": "prompts/planner/base.md",
+          "title": "Planner Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        },
+        {
+          "asset_id": "prompts::reporter::report.md",
+          "asset_type": "prompt",
+          "path": "prompts/reporter/report.md",
+          "title": "Reporter Agent Prompt",
+          "reference_count": 4,
+          "max_score": 0
+        }
+      ],
+      "failure_case_count": 0,
+      "npu_verified_failure_case_count": 0,
+      "repair_record_count": 0,
+      "repair_sources": {},
+      "sample_trace": {
+        "team": "rag_agent_cand1",
+        "candidate_id": "t3_layernorm_gated_cand_1",
+        "strategy": "correctness_first",
+        "source": "rule_based_strategy_template",
+        "written_file": "outputs\\submissions\\rag_agent_cand1\\t3\\layernorm_gated.py",
+        "retrieval_query_prefix": "t3_layernorm_gated layernorm_gated normalization float16 Generate a conservative correctness-first candidate. Compare against the reference implementation with tolerance. Measure only candidates that passed correctness checks. Gated RMSNorm",
+        "retrieval_result_count": 9,
+        "code_line_count": 27
+      }
+    }
+  ],
+  "evidence_boundary": "This report explains Agent/RAG/Fixer behavior from metadata. It is AI-process evidence, not real NPU correctness/performance evidence."
+}

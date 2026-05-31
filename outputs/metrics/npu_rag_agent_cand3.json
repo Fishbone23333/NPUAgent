@@ -1,0 +1,68 @@
+{
+  "team_name": "rag_agent_cand3",
+  "device": "cpu",
+  "timestamp": "2026-05-31T10:30:00",
+  "bench_config": {
+    "rtol": 0.01,
+    "atol": 0.01,
+    "warmup_runs": 1,
+    "iterations": 1,
+    "num_trials": 1
+  },
+  "candidate_results": [
+    {
+      "benchmark_id": "t1_gelu",
+      "candidate_id": "rag_agent_cand3_t1_gelu",
+      "team_name": "rag_agent_cand3",
+      "tier": "t1",
+      "compile_success": true,
+      "runtime_success": true,
+      "correct_i": true,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "latency_ms": 0.95,
+      "baseline_latency_ms": 1.0,
+      "speedup_i": 1.0526,
+      "score": 60.53,
+      "weighted_score": 60.53,
+      "error_type": null,
+      "error": null,
+      "source_case": "t1/gelu"
+    },
+    {
+      "benchmark_id": "t1_softmax",
+      "candidate_id": "rag_agent_cand3_t1_softmax",
+      "team_name": "rag_agent_cand3",
+      "tier": "t1",
+      "compile_success": true,
+      "runtime_success": true,
+      "correct_i": false,
+      "max_abs_error": 0.2,
+      "max_rel_error": 0.3,
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "speedup_i": null,
+      "score": 0.0,
+      "weighted_score": 0.0,
+      "error_type": "wrong_result",
+      "error": "numeric mismatch",
+      "source_case": "t1/softmax"
+    }
+  ],
+  "summary": {
+    "candidate_count": 2.0,
+    "pass_at_1": 1.0,
+    "pass_at_4": 1.0,
+    "fast_1_0": 0.5,
+    "fast_1_1": 0.0,
+    "fast_1_2": 0.0,
+    "mean_correct_latency_ms": 0.95
+  },
+  "runner_summary": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "total_weighted_score": 60.53,
+    "avg_speedup": 1.0526
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "team": "rag_agent_repaired_iter",
+  "base_team": "rag_agent",
+  "written_files": [
+    "outputs\\submissions\\rag_agent_repaired_iter\\t1\\softmax.py"
+  ],
+  "repairs": [
+    {
+      "benchmark_id": "t1_softmax",
+      "source_candidate_id": "rule_based_agent_t1_softmax",
+      "repair_candidate_id": "rule_based_agent_t1_softmax_repair_1",
+      "error_type": "wrong_result",
+      "source": "rule_based_repair_template",
+      "code": "import torch\nimport torch.nn as nn\n\n\nclass ModelNew(nn.Module):\n    def __init__(self, dim=-1):\n        super(ModelNew, self).__init__()\n        self.dim = dim\n\n    def forward(self, input_tensor):\n        shifted = input_tensor - torch.max(input_tensor, dim=self.dim, keepdim=True).values\n        numerator = torch.exp(shifted)\n        denominator = torch.sum(numerator, dim=self.dim, keepdim=True)\n        return numerator / denominator\n",
+      "prompt_hint": "Repair t1_softmax by preserving reference semantics for softmax; do not optimize until correctness passes.",
+      "actions": [
+        "Compare output shape against the reference before checking values.",
+        "Check dtype conversion and accumulation dtype.",
+        "Create a small deterministic input for manual verification.",
+        "Use the same dim argument as the reference Model.",
+        "Use a numerically stable softmax formulation or torch.softmax first."
+      ],
+      "regression_tests": [
+        "Add one tiny deterministic tensor case.",
+        "Add one real Benchmark shape case.",
+        "Track max_abs_error and max_rel_error after repair."
+      ]
+    }
+  ]
+}

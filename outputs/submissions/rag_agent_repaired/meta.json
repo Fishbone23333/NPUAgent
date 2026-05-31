@@ -1,0 +1,6 @@
+{
+  "team_name": "rag_agent_repaired",
+  "description": "Repaired submission generated from FixerAgent fix plan.",
+  "base_team": "rag_agent",
+  "fix_plan": "outputs\\fixes\\imported_runner_runner_report_sample_fix_plan.json"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "manifest_path": "D:\\pyproject\\NPUAgent\\data\\benchmark_manifest.json",
+  "selected_cases": [
+    "t1_fused_silu_and_mul",
+    "t1_gelu",
+    "t1_matmul_basic",
+    "t1_matmul_biasadd",
+    "t1_sigmoid_scale_sum",
+    "t1_softmax",
+    "t2_add_rmsnorm_cast",
+    "t2_add_rmsnorm_quant",
+    "t2_moe_topk_softmax",
+    "t2_rope",
+    "t3_causal_conv1d",
+    "t3_decode_mla",
+    "t3_layernorm_gated"
+  ],
+  "missing_cases": [],
+  "candidate_count_per_case": 4,
+  "retrieval_limit": 5,
+  "request_count": 52,
+  "evidence_boundary": "This package prepares auditable LLM code-generation requests. It is not real LLM evidence until responses are imported with backend_verified=true from a non-fixture provider.",
+  "requests_file": "llm_codegen_requests.jsonl",
+  "report_file": "LLM_CODEGEN_TASKS.md"
+}

@@ -1,0 +1,50 @@
+{
+  "team_name": "agent_cand3",
+  "device": "npu",
+  "timestamp": null,
+  "bench_config": {},
+  "candidate_results": [
+    {
+      "benchmark_id": "t1_gelu",
+      "candidate_id": "agent_cand3_t1_gelu",
+      "team_name": "agent_cand3",
+      "tier": "t1",
+      "tier_weight": 1.0,
+      "compile_success": true,
+      "runtime_success": true,
+      "correct_i": false,
+      "max_abs_error": 0.2,
+      "max_rel_error": 0.3,
+      "correctness_details": {
+        "max_abs_diff": 0.2,
+        "max_rel_diff": 0.3
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "speedup_i": null,
+      "score": 0.0,
+      "official_raw_score": 0.0,
+      "weighted_score": 0.0,
+      "official_weighted_score": 0.0,
+      "runner_score": 0.0,
+      "runner_weighted_score": 0.0,
+      "error_type": "wrong_result",
+      "error": "numeric mismatch",
+      "source_case": "t1/gelu"
+    }
+  ],
+  "summary": {
+    "candidate_count": 1.0,
+    "pass_at_1": 0.0,
+    "pass_at_4": 0.0,
+    "fast_1_0": 0.0,
+    "fast_1_1": 0.0,
+    "fast_1_2": 0.0,
+    "mean_correct_latency_ms": 0.0
+  },
+  "runner_summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1
+  }
+}

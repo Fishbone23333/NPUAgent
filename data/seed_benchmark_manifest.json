@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.1",
+  "source": "local_seed_tasks",
+  "status": "seed_manifest_for_local_tests",
+  "synced_at": null,
+  "tasks": [
+    {
+      "benchmark_id": "seed_elementwise_add",
+      "op_name": "add",
+      "op_type": "elementwise",
+      "problem_path": null,
+      "reference_impl": "numpy.add",
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": ["N"],
+          "dtype": "float32"
+        },
+        {
+          "name": "y",
+          "shape": ["N"],
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": ["N"],
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": ["N"],
+      "baseline_cmd": null,
+      "baseline_latency_ms": null,
+      "tags": ["phase0_seed", "pass4_target", "basic"]
+    },
+    {
+      "benchmark_id": "seed_broadcast_add",
+      "op_name": "broadcast_add",
+      "op_type": "broadcast",
+      "problem_path": null,
+      "reference_impl": "numpy.add",
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": ["B", "N"],
+          "dtype": "float32"
+        },
+        {
+          "name": "bias",
+          "shape": ["N"],
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": ["B", "N"],
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": ["B", "N"],
+      "baseline_cmd": null,
+      "baseline_latency_ms": null,
+      "tags": ["phase0_seed", "pass4_target", "broadcast"]
+    },
+    {
+      "benchmark_id": "seed_reduce_sum",
+      "op_name": "reduce_sum",
+      "op_type": "reduction",
+      "problem_path": null,
+      "reference_impl": "numpy.sum",
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": ["B", "N"],
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": ["B"],
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": ["B", "N"],
+      "baseline_cmd": null,
+      "baseline_latency_ms": null,
+      "tags": ["phase0_seed", "pass4_target", "reduction"]
+    }
+  ]
+}
+

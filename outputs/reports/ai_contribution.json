@@ -1,0 +1,128 @@
+{
+  "status": "ready_for_cloud_ablation",
+  "local_process_evidence_ready": true,
+  "competition_metric_allowed": false,
+  "llm_backend_verified_for_competition": false,
+  "llm_repair_prompt_flow_ready": true,
+  "scoring_alignment": {
+    "ai_technology_depth_30pct": {
+      "ready": true,
+      "evidence": [
+        "outputs/reports/agent_trace.json",
+        "outputs/reports/ai_asset_usage.json",
+        "outputs/reports/benchmark_generation_coverage.json",
+        "outputs/reports/benchmark_generation_coverage_repaired.json"
+      ],
+      "remaining": [
+        "真实 NPU 上的 RAG/修复前后指标对比",
+        "真实模型 API smoke test 和非 fixture LLM 候选"
+      ]
+    },
+    "ai_skill_assets_20pct": {
+      "ready": true,
+      "asset_reference_count": 1446,
+      "asset_index_coverage": 0.875,
+      "remaining": [
+        "真实 NPU failure/performance cases 回灌到 Skill Library"
+      ]
+    }
+  },
+  "process_metrics": {
+    "case_count": 13,
+    "generation_record_count": 52,
+    "retrieved_asset_count": 440,
+    "asset_reference_count": 1446,
+    "unique_asset_count": 14,
+    "asset_index_coverage": 0.875,
+    "repair_record_count": 3,
+    "failure_case_count": 3,
+    "npu_verified_failure_case_count": 0,
+    "llm_repair_record_count": 1,
+    "verified_llm_repair_count": 0,
+    "base_coverage_ready": true,
+    "repaired_coverage_ready": true,
+    "base_manifest_task_count": 13,
+    "repaired_manifest_task_count": 13
+  },
+  "local_metric_summary": {
+    "available": true,
+    "team_prefix": "rag_agent",
+    "devices": [
+      "cpu"
+    ],
+    "npu_verified": false,
+    "task_count": 2,
+    "candidate_count": 8,
+    "task_pass_at_1": 0.5,
+    "task_pass_at_4": 1.0,
+    "task_fast_1_0": 0.5,
+    "task_fast_1_1": 0.375,
+    "evidence_level": "local_fixture_or_dry_run"
+  },
+  "claim_readiness": {
+    "can_claim_ai_process_trace": true,
+    "can_claim_skill_asset_usage": true,
+    "can_claim_real_llm_codegen": false,
+    "can_claim_fixer_to_coder_repair_flow": true,
+    "can_claim_real_correctness_improvement": false,
+    "can_claim_real_performance_improvement": false,
+    "can_claim_real_repair_success": false
+  },
+  "ablation_matrix": [
+    {
+      "variant": "template_only_generation",
+      "purpose": "用规则/模板保证 4 候选队伍形态、官方静态校验和 lite Benchmark 覆盖。",
+      "current_evidence": "coverage_ready=True cases=13 strategies_per_case=4",
+      "evidence_level": "L0_static",
+      "competition_claim_ready": false,
+      "next_required_evidence": "真实 NPU runner JSON 证明 correctness/performance。"
+    },
+    {
+      "variant": "rag_augmented_generation",
+      "purpose": "用 Prompt/Skill/Benchmark notes/failure cases 约束候选生成，证明 AI 过程可追溯。",
+      "current_evidence": "agent_trace=complete records=52 retrieved_assets=440 asset_references=1446",
+      "evidence_level": "L1_process",
+      "competition_claim_ready": false,
+      "next_required_evidence": "在真实 NPU 结果上对比 RAG 前后 Pass@4、错误类型和 fast_p。"
+    },
+    {
+      "variant": "repair_augmented_generation",
+      "purpose": "将失败案例转成修复规则和 repaired candidate group，形成验证-修复闭环。",
+      "current_evidence": "repaired_coverage_ready=True repairs=3 npu_verified_failures=0",
+      "evidence_level": "L1_process",
+      "competition_claim_ready": false,
+      "next_required_evidence": "真实 NPU 失败日志、修复后复测 JSON 和 promotion manifest。"
+    },
+    {
+      "variant": "fixer_to_coder_repair_loop",
+      "purpose": "把 Fixer 的结构化建议回流到 CoderAgent，生成可审计的 LLM repair prompt。",
+      "current_evidence": "record_count=1 verified_llm_repair_count=0",
+      "evidence_level": "L1_process",
+      "competition_claim_ready": false,
+      "next_required_evidence": "配置真实模型 API 并导回非 fixture 的 repair responses。"
+    },
+    {
+      "variant": "real_llm_codegen",
+      "purpose": "证明模型 API 真实参与候选或修复策略生成，而不是 fixture 或手工模板。",
+      "current_evidence": "status=missing_env config_complete=False backend_verified=False",
+      "evidence_level": "external_required",
+      "competition_claim_ready": false,
+      "next_required_evidence": "配置模型 API 后运行 smoke test 和 openai-compatible candidate metadata 生成。"
+    },
+    {
+      "variant": "npu_verified_agent_loop",
+      "purpose": "用真实昇腾 NPU 官方 runner 证明生成质量、修复收益和性能指标。",
+      "current_evidence": "status=weak_or_local_evidence accepted=False",
+      "evidence_level": "external_required",
+      "competition_claim_ready": false,
+      "next_required_evidence": "在云端执行官方 flow，回传 evidence bundle，并经受控晋升。"
+    }
+  ],
+  "next_required_evidence": [
+    "配置模型 API 并运行 python scripts/check_llm_backend.py --smoke-test。",
+    "在真实昇腾 NPU 云主机运行 python scripts/run_npu_cloud_official_flow.py --execute。",
+    "回传并导入 outputs/cloud_return/npu_cloud_evidence_bundle.tar.gz。",
+    "通过 promotion dry-run/正式晋升后，重新生成本报告用于复赛答辩。"
+  ],
+  "evidence_boundary": "This report quantifies AI process evidence and ablation readiness. Local fixture/static evidence must not be presented as competition correctness or performance before accepted real Ascend NPU runner evidence exists."
+}

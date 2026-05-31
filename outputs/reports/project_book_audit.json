@@ -1,0 +1,64 @@
+{
+  "path": "D:\\pyproject\\NPUAgent\\CCF开源创新大赛-MindSpore赛道项目书_初稿.docx",
+  "text_length": 5141,
+  "placeholder_count": 8,
+  "technical_content_ready": true,
+  "submit_ready": false,
+  "checks": [
+    {
+      "name": "project_identity",
+      "passed": true,
+      "detail": "ok",
+      "required": true
+    },
+    {
+      "name": "background_and_goal",
+      "passed": true,
+      "detail": "ok",
+      "required": true
+    },
+    {
+      "name": "akg_aikg_route",
+      "passed": true,
+      "detail": "ok",
+      "required": true
+    },
+    {
+      "name": "ai_agent_design",
+      "passed": true,
+      "detail": "ok",
+      "required": true
+    },
+    {
+      "name": "correctness_and_performance",
+      "passed": true,
+      "detail": "ok",
+      "required": true
+    },
+    {
+      "name": "skill_assets",
+      "passed": true,
+      "detail": "ok",
+      "required": true
+    },
+    {
+      "name": "timeline",
+      "passed": true,
+      "detail": "ok",
+      "required": true
+    },
+    {
+      "name": "personal_info_filled",
+      "passed": false,
+      "detail": "placeholder_count=8",
+      "required": false
+    }
+  ],
+  "extracted_text_preview": "CCF开源创新大赛-\nMindSpore\n赛道项目书\n赛题详情与报名：\nhttps://www.gitlink.org.cn/competitions/track2_2026MindSpore\n项目名称\n基于RAG与多Agent协同的昇腾NPU算子自动生成系统\n团队名称\n待补充（建议：NPUAgent Team）\n队长姓名\n待补充\n队长联系方式\n邮箱：待补充 单位：待补充\n以下为参考模板，可根据实际情况增加修改相关内容：\n一、项目概述\n1. 项目背景与意义\n本项目面向昇腾 NPU 场景下算子开发复杂、特定后端知识门槛高、失败经验难复用等问题，设计一套 AKG/AIKG-first 的算子自动生成 Agent。系统以官方 akg_kernels_bench_lite Benchmark 为核心对象，采用 RAG、多 Agent、候选组 Pass@4、官方 runner 验证、失败修复和技能库沉淀，构建从问题描述到可验证算子候选的闭环。当前本地已完成 13 个 lite Benchmark 的静态候选覆盖、四候选队伍打包、Agent Trace/RAG 证据、AI 资产使用报告、候选 Judge/Profiler 报告、资源申请包和 NPU 云端交接包。所有 correctness/performance 正式指标仍以真实昇腾 NPU 官方 runner 为准。\n2. 核心目标\n1. 面向官方 lite Benchmark 的 13 个 case 自动生成 ModelNew 候选，并保持 __init__/forward 接口与 get_init_inputs()/get_inputs() 对齐。\n2. 每个任务生成 4 个策略候选，展开为 rag_agent_cand1..4 四个官方 runner 可评测队伍，按 task 聚合 Pass@4。\n3. 在昇腾 NPU 云环境运行官方 runner，获得 correct_i、max_abs_diff、max_rel_diff、latency_ms、speedup_i 和 fast_p 等真实指标。\n4. 将真实失败日志沉淀为 failure cases、SKILL.md、Prompt 约束和修复规则，形成可复用的算子生成技能库。\n二、技术方案\n1. 整体架构\n整体架构分为七个环节：\n1. Benchmark 解析：同步 AKG br_agents 分支中的 akg_kernels_bench_lite，生成 13 个 case 的 manifest 和 tier 信息。\n2. Planner Agent：解析算子语义、输入输出、shape、dtype、broadcast、reduction 和验证重点。\n3. Retriever Agent：检索 prompts、skills、benchmark notes、f",
+  "status": "technical_ready",
+  "candidates": [
+    "D:\\pyproject\\NPUAgent\\CCF开源创新大赛-MindSpore赛道项目书_初稿.docx",
+    "D:\\pyproject\\NPUAgent\\CCF开源创新大赛-MindSpore赛道项目书.docx"
+  ],
+  "selected_path": "D:\\pyproject\\NPUAgent\\CCF开源创新大赛-MindSpore赛道项目书_初稿.docx"
+}

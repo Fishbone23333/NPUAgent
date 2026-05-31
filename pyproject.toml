@@ -1,0 +1,10 @@
+[project]
+name = "npu-agent"
+version = "0.1.0"
+description = "RAG and multi-agent workflow for Ascend NPU operator generation benchmarks."
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests"
+

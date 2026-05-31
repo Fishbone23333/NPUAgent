@@ -1,0 +1,41 @@
+{
+  "benchmark_id": "t1_gelu",
+  "query": "t1_gelu gelu activation float32 correctness performance prompt skill GELU (Gaussian Error Linear Unit) activation function operation.\nThis operation is commonly used in neural networks for:\n- Activation function in transformer models (BERT, GPT)\n- Provides smooth approximation to ReLU\n- Often performs better than ReLU in deep networks\n\nFormula: output = 0.5 * input * (1 + erf(input / sqrt(2)))",
+  "results": [
+    {
+      "score": 33,
+      "asset_id": "docs::benchmark_notes::t1_gelu.md",
+      "asset_type": "doc",
+      "path": "docs/benchmark_notes/t1_gelu.md",
+      "title": "t1_gelu Case Note"
+    },
+    {
+      "score": 16,
+      "asset_id": "prompts::fixer::error_repair.md",
+      "asset_type": "prompt",
+      "path": "prompts/fixer/error_repair.md",
+      "title": "Fixer Agent Prompt"
+    },
+    {
+      "score": 16,
+      "asset_id": "prompts::planner::base.md",
+      "asset_type": "prompt",
+      "path": "prompts/planner/base.md",
+      "title": "Planner Agent Prompt"
+    },
+    {
+      "score": 15,
+      "asset_id": "docs::benchmark_notes::manifest_summary.md",
+      "asset_type": "doc",
+      "path": "docs/benchmark_notes/manifest_summary.md",
+      "title": "Benchmark Manifest Summary"
+    },
+    {
+      "score": 15,
+      "asset_id": "prompts::coder::akg_candidate.md",
+      "asset_type": "prompt",
+      "path": "prompts/coder/akg_candidate.md",
+      "title": "Coder Agent Prompt"
+    }
+  ]
+}

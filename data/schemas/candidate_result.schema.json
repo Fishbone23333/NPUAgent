@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NPUAgent Candidate Result",
+  "type": "object",
+  "required": [
+    "benchmark_id",
+    "candidate_id",
+    "compile_success",
+    "runtime_success",
+    "correct_i",
+    "latency_ms",
+    "baseline_latency_ms",
+    "speedup_i",
+    "error_type"
+  ],
+  "properties": {
+    "benchmark_id": {
+      "type": "string"
+    },
+    "candidate_id": {
+      "type": "string"
+    },
+    "compile_success": {
+      "type": "boolean"
+    },
+    "runtime_success": {
+      "type": "boolean"
+    },
+    "correct_i": {
+      "type": "boolean"
+    },
+    "max_abs_error": {
+      "type": ["number", "null"]
+    },
+    "max_rel_error": {
+      "type": ["number", "null"]
+    },
+    "latency_ms": {
+      "type": ["number", "null"]
+    },
+    "baseline_latency_ms": {
+      "type": ["number", "null"]
+    },
+    "speedup_i": {
+      "type": ["number", "null"]
+    },
+    "error_type": {
+      "type": ["string", "null"]
+    },
+    "log_path": {
+      "type": ["string", "null"]
+    }
+  }
+}
+

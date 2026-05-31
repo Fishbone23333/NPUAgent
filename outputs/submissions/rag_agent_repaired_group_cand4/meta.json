@@ -1,0 +1,28 @@
+{
+  "team_name": "rag_agent_repaired_group_cand4",
+  "group_name": "rag_agent_repaired_group",
+  "candidate_index": 4,
+  "base_team": "rag_agent_cand4",
+  "description": "Candidate-group repair generated from failure-case library.",
+  "failure_case_count": 1,
+  "repair_files": [
+    "outputs\\submissions\\rag_agent_repaired_group_cand4\\t1\\softmax.py"
+  ],
+  "generated_cases": [
+    "t1_fused_silu_and_mul",
+    "t1_gelu",
+    "t1_matmul_basic",
+    "t1_matmul_biasadd",
+    "t1_sigmoid_scale_sum",
+    "t1_softmax",
+    "t2_add_rmsnorm_cast",
+    "t2_add_rmsnorm_quant",
+    "t2_moe_topk_softmax",
+    "t2_rope",
+    "t3_causal_conv1d",
+    "t3_decode_mla",
+    "t3_layernorm_gated"
+  ],
+  "inherited_case_count": 13,
+  "case_file_count": 13
+}

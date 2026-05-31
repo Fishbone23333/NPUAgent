@@ -1,0 +1,323 @@
+{
+  "created_at_utc": "2026-05-31T11:39:49.685629+00:00",
+  "status": "needs_personal_info",
+  "ready_to_send": false,
+  "technical_ready": true,
+  "manual_required": true,
+  "manual_field_names": [
+    "team_name",
+    "contact_name",
+    "contact_email",
+    "affiliation",
+    "gitlink_repo"
+  ],
+  "competition": "CCF 开源创新大赛 MindSpore 赛道：基于 AI/Agent 的 NPU 算子自动生成",
+  "project_title": "基于 RAG 与多 Agent 的昇腾 NPU 算子自动生成系统",
+  "team": {
+    "team_name": "待补充",
+    "contact_name": "待补充",
+    "contact_email": "待补充",
+    "affiliation": "待补充",
+    "gitlink_repo": "待补充"
+  },
+  "resource_request": {
+    "npu": "昇腾 NPU 云主机，需可运行 CANN、MindSpore/AKG、torch_npu 和官方 Benchmark runner",
+    "model_api": "OpenAI-compatible 模型 API，用于真实 LLM 候选生成、Prompt 消融和修复策略生成",
+    "duration": "初始 2 周，覆盖 P0 首跑、失败修复复测和复赛前性能实验",
+    "reason": "本地环境只能完成静态校验、CPU fixture 和工程闭环；赛题正确性、性能、Pass@4、speedup_i 和 fast_p 必须在真实昇腾 NPU 官方 runner 上验证。"
+  },
+  "evidence_summary": {
+    "project_book_status": "technical_ready",
+    "project_book_submit_ready": false,
+    "project_book_placeholder_count": 8,
+    "p0_ready": true,
+    "p0_task_ids": [
+      "t1_fused_silu_and_mul",
+      "t1_gelu",
+      "t1_matmul_basic",
+      "t1_matmul_biasadd",
+      "t1_sigmoid_scale_sum",
+      "t1_softmax"
+    ],
+    "ready_team_count": 8,
+    "team_count": 8,
+    "cloud_handoff_status": "complete",
+    "cloud_handoff_archive": "D:\\pyproject\\NPUAgent\\outputs\\cloud_handoff\\npu_cloud_handoff.tar.gz",
+    "cloud_handoff_sha256": "59018ae2f82b4c18279b9975f90a3b54c70892cbf427b68a938f3deadb884650",
+    "cloud_handoff_validation_status": "valid",
+    "cloud_handoff_validation_checked_count": 491,
+    "development_final_gate_open_count": 4,
+    "development_can_mark_goal_complete": false,
+    "ai_asset_reference_count": 1446,
+    "ai_asset_coverage": 0.875,
+    "agent_trace_status": "complete",
+    "agent_trace_case_count": 13,
+    "agent_trace_record_count": 52,
+    "agent_trace_retrieved_asset_count": 440,
+    "agent_trace_repair_record_count": 3,
+    "ai_contribution_status": "ready_for_cloud_ablation",
+    "ai_contribution_local_ready": true,
+    "ai_contribution_competition_metric_allowed": false,
+    "candidate_judge_status": "complete",
+    "candidate_judge_evidence_level": "local_fixture_or_dry_run",
+    "candidate_judge_selected_correct_rate": 1.0,
+    "candidate_judge_selected_fast_rate": 1.0,
+    "candidate_judge_total_selected_weighted_score": 123.61099999999999,
+    "candidate_judge_mean_selected_weighted_score": 61.805499999999995,
+    "llm_readiness_status": "missing_env",
+    "llm_config_complete": false,
+    "llm_backend_verified_for_competition": false,
+    "benchmark_coverage_ready": true,
+    "benchmark_template_covered_count": 13,
+    "benchmark_manifest_task_count": 13,
+    "benchmark_repaired_coverage_ready": true,
+    "benchmark_repaired_selected_count": 13,
+    "benchmark_repaired_selected_source": "teams.generated_cases",
+    "benchmark_repaired_manifest_task_count": 13
+  },
+  "open_final_gates": [
+    {
+      "stage": "B",
+      "requirement": "真实昇腾 NPU 官方 runner 已跑通",
+      "detail": "runner_device=cpu project_npu_verified=False candidate_group_npu_verified=False cloud_verification_status=weak_or_local_evidence"
+    },
+    {
+      "stage": "C",
+      "requirement": "P0 任务具备真实 NPU correctness/Pass@4 证据",
+      "detail": "task_count=2 npu_verified=False"
+    },
+    {
+      "stage": "C",
+      "requirement": "真实 NPU 失败案例进入 failure case library",
+      "detail": "npu_verified_failure_cases=0"
+    },
+    {
+      "stage": "E",
+      "requirement": "真实 NPU 性能指标 speedup_i / fast_p 可用于复赛报告",
+      "detail": "task_fast_1_0=0.5 task_fast_1_1=0.375 npu_verified=False"
+    }
+  ],
+  "cloud_commands": [
+    "python scripts/run_npu_cloud_official_flow.py --plan-only",
+    "python scripts/run_npu_cloud_official_flow.py --execute",
+    "python scripts/check_npu_environment.py --require-npu",
+    "python scripts/audit_p0_readiness.py",
+    "python scripts/run_candidate_group_benchmark_iteration.py --team-prefix rag_agent --require-npu --dry-run-smoke",
+    "python scripts/check_llm_backend.py --smoke-test",
+    "python scripts/build_llm_codegen_task_package.py",
+    "python scripts/generate_llm_candidate_metadata.py --backend openai-compatible --case t1_gelu --candidate-count 1",
+    "python scripts/generate_llm_repair_metadata.py --backend openai-compatible",
+    "python scripts/import_llm_codegen_responses.py --responses outputs/llm_codegen_tasks/llm_codegen_responses.jsonl",
+    "python scripts/run_candidate_group_benchmark_iteration.py --team-prefix rag_agent --require-npu",
+    "python scripts/process_npu_cloud_return.py --team-prefix rag_agent --min-task-count 6",
+    "python scripts/export_failure_cases.py outputs/metrics/rag_agent_candidate_group_summary.json",
+    "python scripts/generate_candidate_group_repairs.py --failure-library data/failure_cases/index.json --base-team-prefix rag_agent --target-team-prefix rag_agent_repaired_group --package --validate --overwrite",
+    "python scripts/run_candidate_group_benchmark_iteration.py --team-prefix rag_agent_repaired_group --require-npu --dry-run-smoke",
+    "python scripts/run_candidate_group_benchmark_iteration.py --team-prefix rag_agent_repaired_group --require-npu",
+    "python scripts/process_npu_cloud_return.py --team-prefix rag_agent_repaired_group --min-task-count 6 --failure-json-dir data/failure_cases_repaired --failure-docs-dir docs/failure_cases_repaired --failure-library-output data/failure_cases/repaired_index.json --failure-report-output docs/failure_cases/repaired_index.md --return-json-output outputs/reports/npu_cloud_return_processing_repaired.json --return-report-output outputs/reports/npu_cloud_return_processing_repaired.md",
+    "python scripts/generate_project_status_report.py",
+    "python scripts/audit_project_book.py",
+    "python scripts/verify_npu_cloud_results.py --team-prefix rag_agent --min-task-count 6",
+    "python scripts/audit_development_plan.py",
+    "python scripts/build_npu_cloud_evidence_bundle.py --overwrite",
+    "python scripts/diagnose_cloud_flow.py"
+  ],
+  "attachments": [
+    {
+      "label": "项目书初稿",
+      "path": "D:\\pyproject\\NPUAgent\\CCF开源创新大赛-MindSpore赛道项目书_初稿.docx",
+      "required": true,
+      "exists": true
+    },
+    {
+      "label": "NPU云端交接包",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\cloud_handoff\\npu_cloud_handoff.tar.gz",
+      "required": true,
+      "exists": true,
+      "sha256": "59018ae2f82b4c18279b9975f90a3b54c70892cbf427b68a938f3deadb884650"
+    },
+    {
+      "label": "开发计划审计",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\development_plan_audit.md",
+      "required": true,
+      "exists": true
+    },
+    {
+      "label": "NPU云端交接包上传前自检",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_cloud_handoff_validation.md",
+      "required": true,
+      "exists": true
+    },
+    {
+      "label": "P0 readiness报告",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\p0_readiness.md",
+      "required": true,
+      "exists": true
+    },
+    {
+      "label": "AI资产使用报告",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\ai_asset_usage.md",
+      "required": false,
+      "exists": true
+    },
+    {
+      "label": "Agent Trace/RAG过程证据报告",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\agent_trace.md",
+      "required": false,
+      "exists": true
+    },
+    {
+      "label": "AI贡献/消融准备报告",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\ai_contribution.md",
+      "required": false,
+      "exists": true
+    },
+    {
+      "label": "候选Judge/Profiler排序报告",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\candidate_judge.md",
+      "required": false,
+      "exists": true
+    },
+    {
+      "label": "模型API readiness报告",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\llm_backend_readiness.md",
+      "required": false,
+      "exists": true
+    },
+    {
+      "label": "Benchmark静态生成覆盖报告",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\benchmark_generation_coverage.md",
+      "required": false,
+      "exists": true
+    },
+    {
+      "label": "Benchmark修复组静态生成覆盖报告",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\benchmark_generation_coverage_repaired.md",
+      "required": false,
+      "exists": true
+    },
+    {
+      "label": "云端官方流程计划",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\reports\\npu_cloud_official_flow.md",
+      "required": false,
+      "exists": true
+    },
+    {
+      "label": "云端证据回传包",
+      "path": "D:\\pyproject\\NPUAgent\\outputs\\cloud_return\\npu_cloud_evidence_bundle.tar.gz",
+      "required": false,
+      "exists": true
+    }
+  ],
+  "checklist": [
+    {
+      "item": "项目书技术内容",
+      "status": "pass",
+      "detail": "status=technical_ready selected_path=D:\\pyproject\\NPUAgent\\CCF开源创新大赛-MindSpore赛道项目书_初稿.docx",
+      "owner": "Codex/参赛者"
+    },
+    {
+      "item": "项目书个人/团队信息",
+      "status": "manual_required",
+      "detail": "placeholder_count=8",
+      "owner": "参赛者"
+    },
+    {
+      "item": "P0候选组上云前就绪",
+      "status": "pass",
+      "detail": "ready_team_count=8 team_count=8 manifest_task_count=6",
+      "owner": "Codex"
+    },
+    {
+      "item": "NPU云端交接包",
+      "status": "pass",
+      "detail": "status=complete archive_path=D:\\pyproject\\NPUAgent\\outputs\\cloud_handoff\\npu_cloud_handoff.tar.gz sha256=59018ae2f82b4c18279b9975f90a3b54c70892cbf427b68a938f3deadb884650",
+      "owner": "Codex"
+    },
+    {
+      "item": "NPU云端交接包上传前自检",
+      "status": "pass",
+      "detail": "status=valid checked_file_count=491 missing_required=0 forbidden_present=0",
+      "owner": "Codex"
+    },
+    {
+      "item": "开发计划审计",
+      "status": "pass",
+      "detail": "counts_by_status={'complete': 30, 'external_required': 4, 'partial': 1} final_gate_open_count=4",
+      "owner": "Codex"
+    },
+    {
+      "item": "AI资产使用证据",
+      "status": "pass",
+      "detail": "reference_count=1446 coverage=0.875",
+      "owner": "Codex"
+    },
+    {
+      "item": "Agent Trace/RAG过程证据",
+      "status": "pass",
+      "detail": "status=complete case_count=13 record_count=52 retrieved_asset_count=440 repair_record_count=3",
+      "owner": "Codex"
+    },
+    {
+      "item": "AI贡献/消融准备报告",
+      "status": "pass",
+      "detail": "status=ready_for_cloud_ablation local_process_evidence_ready=True competition_metric_allowed=False",
+      "owner": "Codex"
+    },
+    {
+      "item": "候选Judge/Profiler排序报告",
+      "status": "pass",
+      "detail": "status=complete evidence_level=local_fixture_or_dry_run selected_correct_rate=1.0 selected_fast_rate=1.0",
+      "owner": "Codex"
+    },
+    {
+      "item": "模型API readiness报告",
+      "status": "pass",
+      "detail": "status=missing_env backend=openai-compatible config_complete=False backend_verified_for_competition=False",
+      "owner": "Codex"
+    },
+    {
+      "item": "Benchmark静态生成覆盖",
+      "status": "pass",
+      "detail": "status=complete manifest_task_count=13 template_covered_count=13 teams_ready=True",
+      "owner": "Codex"
+    },
+    {
+      "item": "Benchmark修复组静态生成覆盖",
+      "status": "pass",
+      "detail": "status=complete manifest_task_count=13 selected_count=13 selected_source=teams.generated_cases teams_ready=True",
+      "owner": "Codex"
+    },
+    {
+      "item": "人工填写字段:team_name",
+      "status": "manual_required",
+      "detail": "待补充",
+      "owner": "参赛者"
+    },
+    {
+      "item": "人工填写字段:contact_name",
+      "status": "manual_required",
+      "detail": "待补充",
+      "owner": "参赛者"
+    },
+    {
+      "item": "人工填写字段:contact_email",
+      "status": "manual_required",
+      "detail": "待补充",
+      "owner": "参赛者"
+    },
+    {
+      "item": "人工填写字段:affiliation",
+      "status": "manual_required",
+      "detail": "待补充",
+      "owner": "参赛者"
+    },
+    {
+      "item": "人工填写字段:gitlink_repo",
+      "status": "manual_required",
+      "detail": "待补充",
+      "owner": "参赛者"
+    }
+  ],
+  "npu_score_boundary": "申请包证明项目已具备上云验证准备；它不是比赛成绩。只有真实昇腾 NPU 官方 runner 输出才能作为正确性和性能证据。"
+}

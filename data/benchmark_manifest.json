@@ -1,0 +1,667 @@
+{
+  "schema_version": "0.2",
+  "source": "https://atomgit.com/mindspore/akg/tree/br_agents/akg_agents/benchmark/akg_kernels_bench_lite",
+  "source_commit": "f93d3d83538775e3f8f48578b0cd22b99cd788f3",
+  "status": "real_benchmark_synced_static_scan",
+  "synced_at": "2026-05-31T01:27:06.658015+00:00",
+  "benchmark_dir": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite",
+  "tasks": [
+    {
+      "benchmark_id": "t1_fused_silu_and_mul",
+      "tier": "t1",
+      "op_name": "fused_silu_and_mul",
+      "op_type": "activation",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t1/fused_silu_and_mul.py",
+      "reference_impl": "Model",
+      "init_args": [],
+      "forward_args": [
+        "combined"
+      ],
+      "input_spec": [
+        {
+          "name": "combined",
+          "shape": [
+            4096,
+            8192
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": [
+        4096,
+        8192
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t1",
+        "real_benchmark",
+        "activation"
+      ],
+      "doc": "SwiGLU: silu(x) * y\n\nInput is a pre-concatenated tensor of shape (B, 2*H):\n    combined = torch.cat([x, y], dim=-1)\n\nEquivalent to:\n    output = silu(combined[..., :H]) * combined[..., H:]\n\nThis is the standard SwiGLU activation used in LLaMA / Qwen / DeepSeek FFN.\nOn NPU, use torch_npu.npu_swiglu(combined, dim=-1) as the fused baseline."
+    },
+    {
+      "benchmark_id": "t1_gelu",
+      "tier": "t1",
+      "op_name": "gelu",
+      "op_type": "activation",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t1/gelu.py",
+      "reference_impl": "Model",
+      "init_args": [],
+      "forward_args": [
+        "input_tensor"
+      ],
+      "input_spec": [
+        {
+          "name": "input_tensor",
+          "shape": [
+            32,
+            512,
+            1024
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": [
+        32,
+        512,
+        1024
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t1",
+        "real_benchmark",
+        "activation"
+      ],
+      "doc": "GELU (Gaussian Error Linear Unit) activation function operation.\nThis operation is commonly used in neural networks for:\n- Activation function in transformer models (BERT, GPT)\n- Provides smooth approximation to ReLU\n- Often performs better than ReLU in deep networks\n\nFormula: output = 0.5 * input * (1 + erf(input / sqrt(2)))"
+    },
+    {
+      "benchmark_id": "t1_matmul_basic",
+      "tier": "t1",
+      "op_name": "matmul_basic",
+      "op_type": "matmul",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t1/matmul_basic.py",
+      "reference_impl": "Model",
+      "init_args": [],
+      "forward_args": [
+        "a",
+        "b"
+      ],
+      "input_spec": [
+        {
+          "name": "a",
+          "shape": [
+            32,
+            8192
+          ],
+          "dtype": "bfloat16"
+        },
+        {
+          "name": "b",
+          "shape": [
+            8192,
+            8192
+          ],
+          "dtype": "bfloat16"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "bfloat16"
+      },
+      "dtype": "bfloat16",
+      "shape": [
+        32,
+        8192
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t1",
+        "real_benchmark",
+        "matmul"
+      ],
+      "doc": null
+    },
+    {
+      "benchmark_id": "t1_matmul_biasadd",
+      "tier": "t1",
+      "op_name": "matmul_biasadd",
+      "op_type": "matmul",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t1/matmul_biasadd.py",
+      "reference_impl": "Model",
+      "init_args": [],
+      "forward_args": [
+        "a",
+        "b",
+        "bias"
+      ],
+      "input_spec": [
+        {
+          "name": "a",
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "float16"
+        },
+        {
+          "name": "b",
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "float16"
+        },
+        {
+          "name": "bias",
+          "shape": [
+            1,
+            4096
+          ],
+          "dtype": "float16"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float16"
+      },
+      "dtype": "float16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t1",
+        "real_benchmark",
+        "matmul"
+      ],
+      "doc": null
+    },
+    {
+      "benchmark_id": "t1_sigmoid_scale_sum",
+      "tier": "t1",
+      "op_name": "sigmoid_scale_sum",
+      "op_type": "activation",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t1/sigmoid_scale_sum.py",
+      "reference_impl": "Model",
+      "init_args": [],
+      "forward_args": [
+        "x",
+        "bias"
+      ],
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": [
+            1000,
+            8192
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "bias",
+          "shape": [
+            8192
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": [
+        1000,
+        8192
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t1",
+        "real_benchmark",
+        "activation"
+      ],
+      "doc": null
+    },
+    {
+      "benchmark_id": "t1_softmax",
+      "tier": "t1",
+      "op_name": "softmax",
+      "op_type": "softmax",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t1/softmax.py",
+      "reference_impl": "Model",
+      "init_args": [
+        "dim"
+      ],
+      "forward_args": [
+        "input_tensor"
+      ],
+      "input_spec": [
+        {
+          "name": "input_tensor",
+          "shape": [
+            32,
+            512,
+            4096
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": [
+        32,
+        512,
+        4096
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t1",
+        "real_benchmark",
+        "softmax"
+      ],
+      "doc": "Softmax operation that normalizes the input tensor along a specified dimension.\nThis operation is commonly used in neural networks for:\n- Converting logits to probabilities in classification tasks\n- Used in attention mechanisms to compute attention weights\n- Normalizing outputs to form probability distributions\n\nFormula: output_i = exp(input_i) / sum(exp(input_j)) for j in dimension"
+    },
+    {
+      "benchmark_id": "t2_add_rmsnorm_cast",
+      "tier": "t2",
+      "op_name": "add_rmsnorm_cast",
+      "op_type": "normalization",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t2/add_rmsnorm_cast.py",
+      "reference_impl": "Model",
+      "init_args": [
+        "epsilon",
+        "target_dtype"
+      ],
+      "forward_args": [
+        "x",
+        "residual",
+        "gamma"
+      ],
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": "unknown",
+          "dtype": "float16"
+        },
+        {
+          "name": "residual",
+          "shape": "unknown",
+          "dtype": "float16"
+        },
+        {
+          "name": "gamma",
+          "shape": "unknown",
+          "dtype": "float16"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float16"
+      },
+      "dtype": "float16",
+      "shape": [],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t2",
+        "real_benchmark",
+        "normalization"
+      ],
+      "doc": "Model that performs Add + RMS Normalization + Cast fused operation.\nThis operation adds a residual connection to the input, applies RMS normalization,\nand then casts the result to a different data type. This fusion is commonly used\nin mixed-precision training and inference scenarios."
+    },
+    {
+      "benchmark_id": "t2_add_rmsnorm_quant",
+      "tier": "t2",
+      "op_name": "add_rmsnorm_quant",
+      "op_type": "normalization",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t2/add_rmsnorm_quant.py",
+      "reference_impl": "Model",
+      "init_args": [
+        "epsilon"
+      ],
+      "forward_args": [
+        "x",
+        "residual",
+        "gamma",
+        "scale",
+        "zero_point"
+      ],
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": [
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "residual",
+          "shape": [
+            1
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "gamma",
+          "shape": "unknown",
+          "dtype": "float32"
+        },
+        {
+          "name": "scale",
+          "shape": "unknown",
+          "dtype": "float32"
+        },
+        {
+          "name": "zero_point",
+          "shape": "unknown",
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t2",
+        "real_benchmark",
+        "normalization"
+      ],
+      "doc": "Model that performs Add + RMS Normalization + Quantization fused operation.\nThis operation adds a residual connection to the input, applies RMS normalization,\nand then quantizes the result. This fusion is commonly used in quantized neural networks\nto reduce memory usage while maintaining numerical stability through normalization."
+    },
+    {
+      "benchmark_id": "t2_moe_topk_softmax",
+      "tier": "t2",
+      "op_name": "moe_topk_softmax",
+      "op_type": "softmax",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t2/moe_topk_softmax.py",
+      "reference_impl": "Model",
+      "init_args": [
+        "top_k"
+      ],
+      "forward_args": [
+        "gating_logits"
+      ],
+      "input_spec": [
+        {
+          "name": "gating_logits",
+          "shape": [
+            1024,
+            8
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": [
+        1024,
+        8
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t2",
+        "real_benchmark",
+        "softmax"
+      ],
+      "doc": null
+    },
+    {
+      "benchmark_id": "t2_rope",
+      "tier": "t2",
+      "op_name": "rope",
+      "op_type": "position_embedding",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t2/rope.py",
+      "reference_impl": "Model",
+      "init_args": [],
+      "forward_args": [
+        "x",
+        "cos",
+        "sin"
+      ],
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float16"
+        },
+        {
+          "name": "cos",
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float16"
+        },
+        {
+          "name": "sin",
+          "shape": "unknown",
+          "dtype": "float16"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float16"
+      },
+      "dtype": "float16",
+      "shape": [
+        1,
+        1
+      ],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t2",
+        "real_benchmark",
+        "position_embedding"
+      ],
+      "doc": "Rotary Position Embedding (RoPE).\n\nFormula:\n    x1, x2 = chunk(x, 2, dim=-1)\n    x_new = concat(-x2, x1)\n    output = cos * x + sin * x_new\n\nOn NPU, use torch_npu.npu_rotary_mul(x, cos, sin).\n\nConstraints:\n    - x, cos, sin must be 4D tensors\n    - Last dimension must be multiple of 64\n    - cos and sin last dim must match x last dim"
+    },
+    {
+      "benchmark_id": "t3_causal_conv1d",
+      "tier": "t3",
+      "op_name": "causal_conv1d",
+      "op_type": "convolution",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t3/causal_conv1d.py",
+      "reference_impl": "Model",
+      "init_args": [
+        "activation"
+      ],
+      "forward_args": [
+        "x",
+        "conv_state",
+        "weight",
+        "bias",
+        "conv_state_indices"
+      ],
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": "unknown",
+          "dtype": "float16"
+        },
+        {
+          "name": "conv_state",
+          "shape": "unknown",
+          "dtype": "float16"
+        },
+        {
+          "name": "weight",
+          "shape": "unknown",
+          "dtype": "float16"
+        },
+        {
+          "name": "bias",
+          "shape": "unknown",
+          "dtype": "float16"
+        },
+        {
+          "name": "conv_state_indices",
+          "shape": "unknown",
+          "dtype": "float16"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float16"
+      },
+      "dtype": "float16",
+      "shape": [],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t3",
+        "real_benchmark",
+        "convolution"
+      ],
+      "doc": "Causal Conv1D for Mamba architecture (PyTorch Reference Implementation).\n\nPerforms causal 1D convolution with optional SiLU activation.\nUsed in Mamba SSM (State Space Model) for efficient sequence modeling.\n\nFormula:\n    x_padded = concat(conv_state, x)\n    out = conv1d(x_padded, weight, bias) + (optional: silu activation)\n    conv_state = x_padded[:, :, -(width-1):]  # update state"
+    },
+    {
+      "benchmark_id": "t3_decode_mla",
+      "tier": "t3",
+      "op_name": "decode_mla",
+      "op_type": "attention",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t3/decode_mla.py",
+      "reference_impl": "Model",
+      "init_args": [
+        "sm_scale",
+        "page_size"
+      ],
+      "forward_args": [
+        "q",
+        "k_nope_buffer",
+        "k_rope_buffer",
+        "v_buffer",
+        "seq_lens",
+        "block_table"
+      ],
+      "input_spec": [
+        {
+          "name": "q",
+          "shape": "unknown",
+          "dtype": "float32"
+        },
+        {
+          "name": "k_nope_buffer",
+          "shape": "unknown",
+          "dtype": "float32"
+        },
+        {
+          "name": "k_rope_buffer",
+          "shape": "unknown",
+          "dtype": "float32"
+        },
+        {
+          "name": "v_buffer",
+          "shape": "unknown",
+          "dtype": "float32"
+        },
+        {
+          "name": "seq_lens",
+          "shape": "unknown",
+          "dtype": "float32"
+        },
+        {
+          "name": "block_table",
+          "shape": "unknown",
+          "dtype": "float32"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float32"
+      },
+      "dtype": "float32",
+      "shape": [],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t3",
+        "real_benchmark",
+        "attention"
+      ],
+      "doc": "Multi-Latent Attention (MLA) Decode with Paged KV Cache (PyTorch Reference).\n\nUsed in DeepSeek-V3 for efficient attention with compressed KV cache.\nSeparates K/Q into two components:\n    - K/Q_nope: Content-aware features without rotation\n    - K/Q_rope: Positional features with RoPE applied\n\nAttention score: (Q_nope @ K_nope.T) + (Q_rope @ K_rope.T)"
+    },
+    {
+      "benchmark_id": "t3_layernorm_gated",
+      "tier": "t3",
+      "op_name": "layernorm_gated",
+      "op_type": "normalization",
+      "problem_path": ".external/akg/akg_agents/benchmark/akg_kernels_bench_lite/t3/layernorm_gated.py",
+      "reference_impl": "Model",
+      "init_args": [
+        "eps",
+        "norm_before_gate",
+        "is_rms_norm"
+      ],
+      "forward_args": [
+        "x",
+        "weight",
+        "z"
+      ],
+      "input_spec": [
+        {
+          "name": "x",
+          "shape": "unknown",
+          "dtype": "float16"
+        },
+        {
+          "name": "weight",
+          "shape": "unknown",
+          "dtype": "float16"
+        },
+        {
+          "name": "z",
+          "shape": "unknown",
+          "dtype": "float16"
+        }
+      ],
+      "output_spec": {
+        "shape": "unknown_static_scan_required",
+        "dtype": "float16"
+      },
+      "dtype": "float16",
+      "shape": [],
+      "baseline_cmd": "python .external/akg/akg_agents/benchmark/akg_kernels_bench_lite/tools/run_bench.py <submissions_dir> --team <team_name> --output outputs/reports",
+      "baseline_latency_ms": null,
+      "tags": [
+        "t3",
+        "real_benchmark",
+        "normalization"
+      ],
+      "doc": "Gated RMSNorm (PyTorch Reference Implementation).\n\nUsed in Flash Linear Attention (FLA) models.\nCombines normalization with gating mechanism.\n\nFormula (norm_before_gate=True):\n    x_normed = x * rsqrt(mean(x^2) + eps) * weight\n    gate = sigmoid(z)\n    out = x_normed * gate"
+    }
+  ]
+}
